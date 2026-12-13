@@ -19,5 +19,8 @@
     "@jade/database": "workspace:*",
     "@jade/schemas": "workspace:*",
     "date-fns": "4.4.0"
+  },
+  "devDependencies": {
+    "geotiff": "2.1.3"
   }
 }

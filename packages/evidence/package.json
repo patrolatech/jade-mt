@@ -16,6 +16,8 @@
   },
   "dependencies": {
     "@jade/schemas": "workspace:*",
+    "ajv": "8.18.0",
+    "ajv-formats": "3.0.1",
     "canonicalize": "5.1.0"
   }
 }

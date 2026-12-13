@@ -7,3 +7,7 @@ contracts
 
 # Raw environmental evidence must retain byte-for-byte payload hashes.
 .data/
+
+# These exact bytes are part of the two frozen forest-conversion inventories.
+packages/environmental-oracle/experiments/forest-conversion/v1/regions.geojson
+packages/environmental-oracle/experiments/forest-conversion/validation/packet.html
