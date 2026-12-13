@@ -1,0 +1,11 @@
+676 .data/research/forest-conversion/validation-v1/inputs.sha256.check
+Verified 12 synthetic cases and 4 archived runs.
+3d104a3c0eb76dfc55987d9ed391b9af8544364c0f4eab2593e0d42f9aed28c8  packages/environmental-oracle/experiments/forest-conversion/SHA256SUMS
+53c4c02068576fbc9e4b9d649dc4b85d6cccfe1aee4fca2e6269f02bbe7412d4  packages/environmental-oracle/experiments/forest-conversion/v1/inputs.sha256
+6faf48a5b325297ec860a4c82c9ab4b4822e2cabfc90b14b13c84725c3c51218  packages/environmental-oracle/experiments/forest-conversion/v1/replay.sha256
+23d9a273c7d9a116c9a08b76b76c3dabc67a11e0ef2f03145c16322f303b2dd3  .data/research/forest-conversion/v1/metadata.sha256
+d97804b7e3098fa6298ff88f340a69f33320d89d562bf8a4e8e38324b09e024f  .data/research/forest-conversion/v1/runs/study-2dp66a/run.json
+98ee7839d795013fe236b0ea4eaac241b9f417a7ccd1b1291676a0fb57e26d37  .data/research/forest-conversion/v1/runs/study-pVL7YB/run.json
+eaa4aa7db15452c9433ea0d4df72839621a205a5a5b6e51a7845e61108cc6844  .data/research/forest-conversion/v1/runs/study-2dp66a/metrics.csv
+6955be248e4671af8be2d1d74b443106b72d7b50c7c435c49053002f25cdcc7d  .data/research/forest-conversion/v1/runs/study-pVL7YB/metrics.csv
+2026-12-12T23:27:58Z

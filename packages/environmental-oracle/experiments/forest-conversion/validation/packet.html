@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interpretação independente · série territorial</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui;color:#152f2c;background:#f4f5f1}
+header{background:#163c36;color:white;padding:18px 4%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+h1{font-size:21px;margin:0}h2{font-size:19px;margin:4px 0 14px}button,select,input,textarea{font:inherit;border:1px solid #a5bcb7;border-radius:6px;padding:7px;background:white;color:#173b35}
+button,select{cursor:pointer}button:hover{background:#daede4}main{padding:18px 4%;max-width:1550px;margin:auto}
+small{font-size:13px}.body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:20px}
+section,details{padding:16px;background:white;border:1px solid #dfe5dc;border-radius:10px}details{margin-bottom:15px}summary{cursor:pointer;font-weight:650}
+.row{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+#strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin:14px 0;max-height:410px;overflow:auto}
+#strip button{font-size:12px;padding:6px;font-weight:600}#strip button.active{outline:3px solid #16756b;outline-offset:-3px}
+canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;cursor:crosshair}#zoom{max-width:510px;margin:10px auto}
+label{display:block;font-size:14px;margin:10px 0}label>*{display:block;width:100%;margin-top:4px}textarea{min-height:60px}p{margin:9px 0}
+#title{font-size:19px;font-weight:650}#status{color:#fed58d}footer{margin-top:18px;font-size:13px}
+@media(max-width:800px){.body{display:block}section{margin:10px 0}}
+</style>
+<header><h1>Interpretação independente · <span id="packet"></span></h1><span id="status"></span><button id="export">Salvar fichas JSON</button></header>
+<main>
+<details open><summary>Instruções ao intérprete</summary>
+<p>Trabalhe individualmente e examine todo o contorno amarelo. Compare épocas equivalentes e reveja as janelas intermediárias. O entorno serve de contexto. Nenhum rótulo do sistema avaliado acompanha este pacote. Não tente identificar os locais. Registre todos os episódios, inclusive os contraditórios. Use uma linha por episódio no campo de descrição.</p>
+<p>Separe estrutura anterior, uso predominante, mudança, destino, incidência e intervalo. Para afirmar floresta, justifique extensão superior a 0,5 ha da formação, altura superior a 5 m, copa superior a 10% ou potencial local, e exclusões por uso. Para atribuir uso agrícola, procure padrões de manejo, ciclos, limites e confirmação documental. Deixe incerto se não puder distinguir pastagem, vegetação nativa, fogo, pousio ou regeneração. Uma condição negativa exige observabilidade de toda a janela. Não infira datas exatas da conversão.</p>
+<p>O norte está para cima. As imagens têm extensões diferentes. L8/9 em falsa cor SWIR2, infravermelho próximo e vermelho, de 0 a 0,45. S2 em infravermelho próximo e vermelho, com o vermelho repetido no azul, DN de 0 a 5.000. S1 mostra intensidade VH linear em cinza, de 0 a 0,12. Os limites de visualização saturam as cores e não são critérios ambientais. Cinza azulado marca qualidade insuficiente. Verifique nuvens residuais e pixels mistos.</p>
+<p>Descreva localizações em relação à caixa ou insira um perímetro por cliques na imagem ampliada. Apresente provas, limites de confiança e o que ainda falta. As respostas ficam apenas na memória enquanto a página estiver aberta. Salve o JSON antes de sair e guarde o arquivo para entrega ao custodiante. Sem envio automático.</p>
+</details>
+<div class="body"><section><div class="row"><select id="case" aria-label="Janela"></select><select id="sensor" aria-label="Filtrar sensor"><option>Todos</option><option>L8/9</option><option>S1 VH</option><option>S2</option></select></div>
+<div id="strip"></div>
+<div class="row"><button id="prev">← Anterior</button><span id="title"></span><button id="next">Próxima →</button></div>
+<canvas id="zoom" width="640" height="640"></canvas>
+<div class="row"><small id="info"></small><button id="undo">Desfazer vértice</button></div>
+<p id="pixel"></p>
+</section>
+<section><h2>Ficha de interpretação</h2><label>Identificador do avaliador<input id="reader" placeholder="Código fornecido pelo custodiante"></label>
+<div id="form"></div><div class="row"><button id="forward">Próximo recorte</button><button id="load">Reabrir fichas</button><input id="file" type="file" accept=".json" hidden></div></section></div>
+<footer>USGS Landsat 8/9 Collection 2 L2 · Contém dados Copernicus Sentinel modificados · Planetary Computer e Earth Search · 2015–2026 · Uso de pesquisa</footer>
+</main>
+<script id="payload" type="application/json">@@DATA@@</script>
+<script>
+const el=id=>document.getElementById(id),data=JSON.parse(el('payload').textContent);
+let idx=0,shown=[],answers={},caseId;
+const labels={forest:'Floresta anterior',predominant:'Uso predominante anterior e estrutura da vegetação',change:'Alteração física',agriculture:'Conversão agrícola',incidence:'Incidência na janela',coverage:'Cobertura suficiente para excluir outros episódios',last:'Última condição anterior confiável',first:'Primeira alteração confiável',use:'Primeiro uso agrícola sustentado',episodes:'Episódios, localização e persistência',alternatives:'Alternativas, fogo, regeneração e limitações',evidence:'Datas, sensores e evidência externa independente',conclusion:'Conversão florestal agrícola após 31/12/2020',state:'Situação desta ficha'};
+const categories=['forest','change','agriculture','incidence','coverage','conclusion'];
+el('packet').textContent=data.code;
+for(const id of Object.keys(data.rows))el('case').add(new Option(id,id));
+for(const [key,title] of Object.entries(labels)){
+ const label=document.createElement('label');label.textContent=title;
+ const options=categories.includes(key)?['Pendente','Sim','Não','Indeterminado']:key==='state'?['Pendente','Revisada']:null;
+ const field=document.createElement(options?'select':['last','first','use'].includes(key)?'input':'textarea');
+ if(options)options.forEach(x=>field.add(new Option(x,x)));
+ else if(field.tagName==='INPUT')field.placeholder='Data, intervalo ou desconhecido';
+ field.id=key;field.oninput=()=>{answers[caseId][key]=field.value;statusText()};
+ label.append(field);el('form').append(label);
+}
+function statusText(){el('status').textContent=Object.values(answers).filter(x=>x.state==='Revisada').length+' / '+Object.keys(data.rows).length+' revisadas'}
+function color(f,v){if(!v)return '#59657c';const c=v.map(x=>Math.min(255,Math.max(0,Math.round(255*x/(f.source==='L8/9'?.45:f.source==='S2'?5000:.12)))));return 'rgb('+[c[0],c[1]??c[0],c[2]??c[1]??c[0]].join(',')+')'}
+function draw(cv,f,zoom=false){
+ const ctx=cv.getContext('2d'),scale=cv.width/f.n;
+ f.pixels.forEach((v,i)=>{ctx.fillStyle=color(f,v);ctx.fillRect(Math.floor(i%f.n*scale),Math.floor(Math.floor(i/f.n)*scale),Math.ceil(scale)+1,Math.ceil(scale)+1)});
+ const line=(points,col)=>{ctx.strokeStyle=col;ctx.lineWidth=zoom?2:1;ctx.beginPath();points.forEach(([x,y])=>ctx.lineTo(x*scale,y*scale));ctx.stroke()};
+ line(f.ring,'#ffe73d');
+ const points=answers[caseId].vertices[f.date+' '+f.source]||[];
+ if(zoom&&points.length){line([...points,points[0]],'#fff');for(const [x,y] of points){ctx.fillStyle='#fff';ctx.fillRect(x*scale-3,y*scale-3,6,6)}}
+}
+function show(i){
+ idx=(i+shown.length)%shown.length;const f=shown[idx];draw(el('zoom'),f,true);
+ Array.from(el('strip').children).forEach((b,k)=>b.classList.toggle('active',k===idx));
+ el('title').textContent=f.date+' · '+f.source;el('info').textContent=f.dx+' m por célula · largura de '+f.n*f.dx+' m';el('pixel').textContent='';
+}
+function render(){
+ caseId=el('case').value;const a=answers[caseId]??={vertices:{}};
+ for(const key of Object.keys(labels))el(key).value=a[key]??(el(key).tagName==='SELECT'?'Pendente':'');
+ shown=data.rows[caseId].filter(f=>el('sensor').value==='Todos'||f.source===el('sensor').value);
+ el('strip').replaceChildren();
+ shown.forEach((f,i)=>{const b=document.createElement('button'),cv=document.createElement('canvas');cv.width=cv.height=140;draw(cv,f);b.append(cv,f.date+' · '+f.source);b.onclick=()=>show(i);el('strip').append(b)});
+ show(0);el('strip').scrollTop=0;statusText();
+}
+function locationOnGrid(e){const r=el('zoom').getBoundingClientRect(),n=shown[idx].n;return [(e.clientX-r.left)*n/r.width,(e.clientY-r.top)*n/r.height]}
+el('zoom').onmousemove=e=>{const [x,y]=locationOnGrid(e).map(Math.floor),f=shown[idx],v=f.pixels[y*f.n+x];el('pixel').textContent='Coluna '+x+', linha '+y+' · '+(v?v.map(n=>Number(n.toFixed(5))).join(' / '):'Dado mascarado')};
+function vertices(){let f=shown[idx];return answers[caseId].vertices[f.date+' '+f.source]??=[]}
+el('zoom').onclick=e=>{vertices().push(locationOnGrid(e));show(idx)};
+el('undo').onclick=()=>{vertices().pop();show(idx)};
+el('case').onchange=el('sensor').onchange=render;
+el('prev').onclick=()=>show(idx-1);el('next').onclick=()=>show(idx+1);
+el('forward').onclick=()=>{el('case').selectedIndex=(el('case').selectedIndex+1)%el('case').length;render()};
+el('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({packet:data.code,reader:el('reader').value,saved:new Date().toISOString(),answers},null,2)],{type:'application/json'}));a.download=data.code+'-fichas.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+el('load').onclick=()=>el('file').click();
+el('file').onchange=async()=>{const f=el('file').files[0];if(!f)return;const t=JSON.parse(await f.text());if(t.packet!==data.code||Object.keys(t.answers).some(k=>!Object.hasOwn(data.rows,k)))return alert('Pacote incompatível');answers=t.answers;el('reader').value=t.reader;render()};
+render();
+</script></html>

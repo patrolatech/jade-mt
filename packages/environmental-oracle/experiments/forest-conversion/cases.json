@@ -1,0 +1,79 @@
+[
+  {
+    "id": "H01",
+    "parent": "R01",
+    "center": [-55.575, -11.975],
+    "seed": null,
+    "selection": "controle exploratório agrícola"
+  },
+  {
+    "id": "H02",
+    "parent": "R01",
+    "center": [-55.42, -11.86],
+    "seed": null,
+    "selection": "controle exploratório sem alerta"
+  },
+  {
+    "id": "H03",
+    "parent": "R01",
+    "center": [-55.429112162, -11.9211],
+    "seed": "yearly_deforestation.ed1eda04-1794-486c-8fd3-ace9f17cebbc",
+    "selection": "trajetória com mudança de uso"
+  },
+  {
+    "id": "H04",
+    "parent": "R01",
+    "center": [-55.580179167, -11.92875],
+    "seed": "yearly_deforestation.cfa877b7-1740-4b92-a577-18e0ee228666",
+    "selection": "discordância espacial com Marco"
+  },
+  {
+    "id": "H05",
+    "parent": "R01",
+    "center": [-55.58635, -11.80075],
+    "seed": "yearly_deforestation.67e7d958-4f32-4534-ad61-ca9da9cd35e8",
+    "selection": "sinal anual tardio"
+  },
+  {
+    "id": "H06",
+    "parent": "R01",
+    "center": [-55.549741667, -11.87995],
+    "seed": "deter_amz.13822_curr",
+    "selection": "alerta além do último mapa anual"
+  },
+  {
+    "id": "H07",
+    "parent": "R03",
+    "center": [-55.4543, -9.86595],
+    "seed": "yearly_deforestation.303c3f42-ac33-42cf-bfb9-c363b48287f7",
+    "selection": "incerteza na virada do corte"
+  },
+  {
+    "id": "H08",
+    "parent": "R03",
+    "center": [-55.515944048, -9.92795],
+    "seed": "yearly_deforestation.7663675e-c762-413f-9618-ff568d458ead",
+    "selection": "investigar passagem a pastagem"
+  },
+  {
+    "id": "H09",
+    "parent": "R03",
+    "center": [-55.456939474, -9.8777],
+    "seed": "deter_amz.5830_curr",
+    "selection": "uso não agrícola a esclarecer"
+  },
+  {
+    "id": "H10",
+    "parent": "R01",
+    "center": [-55.454625, -11.91675],
+    "seed": "yearly_deforestation.8d4c1515-b3a3-4969-a897-77eae93dc55d",
+    "selection": "possível urbanização"
+  },
+  {
+    "id": "H11",
+    "parent": "R01",
+    "center": [-55.419723415, -11.81665],
+    "seed": "deter_amz.453_curr",
+    "selection": "sinal de corte seletivo"
+  }
+]
