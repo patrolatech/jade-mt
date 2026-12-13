@@ -1,23 +1,18 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ValidationStatusSchema, type ValidationStatus } from '@jade/schemas';
+import { ValidationLookup } from './validation-lookup';
 import './style.css';
-
-const statuses: ValidationStatus[] = ValidationStatusSchema.anyOf.map(
-  (status) => status.const,
-);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <main>
-      <p className="eyebrow">UFMT · Research prototype</p>
+      <p className="eyebrow">UFMT · Protótipo de pesquisa</p>
       <h1>JADE-MT</h1>
-      <p>Environmental Validation Research Prototype</p>
-      <p className="note">Shared screening statuses: {statuses.join(' · ')}</p>
-      <p className="note">
-        Methodology under investigation. No environmental decision has been
-        made.
-      </p>
+      {['127.0.0.1', 'localhost'].includes(window.location.hostname) ? (
+        <ValidationLookup />
+      ) : (
+        <p>A consulta está disponível apenas no ambiente local autorizado.</p>
+      )}
     </main>
   </StrictMode>,
 );

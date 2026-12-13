@@ -6,7 +6,7 @@ dependencies, and test/dev commands build packages before loading them.
 
 | Module                          | Responsibility                                                        |
 | ------------------------------- | --------------------------------------------------------------------- |
-| `apps/web`                      | Static React/Vite prototype                                           |
+| `apps/web`                      | [Local React/Vite lookup of saved runs](../../apps/web/README.md)     |
 | `apps/api`                      | HTTP validation, error mapping, configuration, and persistence wiring |
 | `packages/schemas`              | Shared TypeBox schemas and TypeScript types                           |
 | `packages/database`             | PostgreSQL migrations, validation history, and PostGIS calculations   |

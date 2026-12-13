@@ -10,7 +10,8 @@ body {
 }
 main {
   max-width: 48rem;
-  padding: 12vh 7vw;
+  padding: clamp(2rem, 6vh, 4rem) 7vw;
+  overflow-wrap: anywhere;
 }
 h1 {
   font-size: clamp(3rem, 10vw, 5rem);
@@ -26,4 +27,139 @@ h1 {
   color: #496256;
   font-size: 0.9rem;
   max-width: 36rem;
+}
+h2,
+h3,
+p {
+  margin: 0.5rem 0;
+}
+h2,
+h3 {
+  line-height: 1.3;
+}
+h3,
+form,
+.execution {
+  margin-top: 1.5rem;
+}
+label {
+  font-weight: 600;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.4rem 0 1rem;
+}
+input,
+button {
+  font: inherit;
+  color: inherit;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #547265;
+  border-radius: 0.4rem;
+}
+input {
+  flex: 1 1 23rem;
+  min-width: 0;
+}
+button {
+  background: #163b30;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.clear {
+  background: transparent;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid #227659;
+  outline-offset: 3px;
+}
+.failure,
+input[aria-invalid='true'] {
+  color: #922e1d;
+  border-color: currentColor;
+}
+.execution {
+  border-top: 1px solid #b3c4b7;
+  padding-top: 1rem;
+}
+.outcome {
+  padding: 1rem 1.25rem;
+  background: white;
+  border-left: 4px solid #496256;
+  margin-top: 1rem;
+}
+.outcome h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+.verdict {
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+.verdict span {
+  font-size: 0.9rem;
+}
+ul {
+  padding-left: 1.25rem;
+}
+.measurements {
+  overflow: auto;
+  max-height: 22rem;
+}
+table {
+  width: 100%;
+  overflow-wrap: normal;
+  border-spacing: 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+table[aria-label] th[scope='row'] {
+  overflow-wrap: anywhere;
+}
+th,
+td {
+  padding: 0.55rem clamp(0.25rem, 1vw, 0.75rem);
+  border-bottom: 1px solid #ccd8cf;
+}
+@media (max-width: 25rem) {
+  table {
+    font-size: 0.8rem;
+  }
+  th,
+  td {
+    padding-inline: 0.2rem;
+  }
+}
+thead th {
+  position: sticky;
+  top: 0;
+  background: #e5ede4;
+}
+tr > :last-child,
+.measurements tr > :nth-last-child(2) {
+  text-align: right;
+  white-space: nowrap;
+}
+small {
+  display: block;
+  color: #496256;
+  font-weight: 400;
+  font-size: 0.8rem;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }

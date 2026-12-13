@@ -48,8 +48,8 @@ assert.match(await page.text(), /<title>JADE-MT<\/title>/);
 const main = await globalThis.fetch(`${web}/src/main.tsx`);
 assert.equal(main.status, 200);
 const code = await main.text();
-assert.match(code, /Environmental Validation Research Prototype/);
-assert.match(code, /packages\/schemas\/dist\/index.js/);
-log(
-  'Vite index and transformed React entry: 200, shared schema import resolved',
-);
+assert.match(code, /ValidationLookup/);
+const lookup = await globalThis.fetch(`${web}/src/validation-lookup.tsx`);
+assert.equal(lookup.status, 200);
+assert.match(await lookup.text(), /validation-id/);
+log('Vite index, React entry and validation lookup form: 200');
