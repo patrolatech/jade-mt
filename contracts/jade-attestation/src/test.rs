@@ -195,7 +195,7 @@ fn revoke_requires_admin_authorization() {
     let (env, admin, contract, id) = setup();
     env.mock_all_auths();
     attest(&env, &contract, &admin, &id);
-    env.mock_auths(&[]);
+    env.set_auths(&[]);
     let client = JadeAttestationClient::new(&env, &contract);
     assert!(client.try_revoke(&id).is_err());
     assert_eq!(
@@ -296,17 +296,23 @@ fn extend_ttl_respects_threshold() {
     });
 }
 
-/// Experiment: the native test host does not model archival; an expired
-/// Persistent entry is still readable and still blocks overwrites.
-/// Real archival/restoration must be validated on a network (see
-/// docs/research/soroban-storage-ttl.md).
+/// Native host evidence only: cross the observed boundary, then inspect state.
+/// This is not a network RestoreFootprint/automatic-restoration transaction.
 #[test]
-fn expired_persistent_attestation_cannot_be_overwritten_in_test_host() {
+fn native_host_after_observed_expiration_preserves_revocation_and_id() {
     let (env, admin, contract, id) = setup();
     env.mock_all_auths();
     attest(&env, &contract, &admin, &id);
-    env.ledger().with_mut(|l| l.sequence_number += 5000);
     let client = JadeAttestationClient::new(&env, &contract);
+    client.revoke(&id);
+    let before = client.get_attestation(&id).unwrap();
+    let key = DataKey::Attestation(id.clone());
+    let live_until = env.ledger().sequence()
+        + env.as_contract(&contract, || env.storage().persistent().get_ttl(&key));
+    env.ledger().set_sequence_number(live_until + 1);
+    assert!(env.ledger().sequence() > live_until);
+    // SDK 27 native storage restores on access; it does not charge network fees.
+    assert_eq!(client.get_attestation(&id).unwrap(), before);
     assert_eq!(
         client.try_attest(
             &id,
@@ -317,10 +323,18 @@ fn expired_persistent_attestation_cannot_be_overwritten_in_test_host() {
         ),
         Err(Ok(Error::AlreadyExists))
     );
-    assert_eq!(
-        client.get_attestation(&id).unwrap().evidence_hash,
-        BytesN::from_array(&env, &[7; 32])
-    );
+    env.set_auths(&[]);
+    assert!(client.try_revoke(&id).is_err());
+    assert!(client
+        .try_attest(
+            &String::from_str(&env, "unsigned-after-expiry"),
+            &BytesN::from_array(&env, &[9; 32]),
+            &String::from_str(&env, "0.1"),
+            &ValidationResult::Inconclusive,
+            &admin,
+        )
+        .is_err());
+    assert_eq!(client.get_attestation(&id).unwrap(), before);
 }
 
 #[test]
@@ -342,12 +356,72 @@ fn writes_renew_ttl_and_extend_ttl_is_permissionless() {
     // Drop below the threshold, then renew without any authorization.
     env.ledger()
         .with_mut(|l| l.sequence_number += RENEW_TO - RENEW_THRESHOLD + 1);
-    env.mock_auths(&[]);
+    env.set_auths(&[]);
     let client = JadeAttestationClient::new(&env, &contract);
     client.extend_ttl(&id);
     assert_eq!(ttl(&env), (RENEW_TO, RENEW_TO));
     assert_eq!(
         client.try_extend_ttl(&String::from_str(&env, "missing")),
         Err(Ok(Error::NotFound))
+    );
+}
+
+#[test]
+fn renewal_policy_threshold_boundary_missed_runs_and_distinct_emissions() {
+    let (env, admin, contract, id) = setup();
+    env.mock_all_auths();
+    attest(&env, &contract, &admin, &id);
+    let client = JadeAttestationClient::new(&env, &contract);
+    let key = DataKey::Attestation(id.clone());
+    let ttl = || env.as_contract(&contract, || env.storage().persistent().get_ttl(&key));
+    env.ledger()
+        .with_mut(|l| l.sequence_number += RENEW_TO - RENEW_THRESHOLD - 1);
+    client.extend_ttl(&id);
+    assert_eq!(ttl(), RENEW_THRESHOLD + 1);
+    let later = String::from_str(&env, "later-revoked");
+    attest(&env, &contract, &admin, &later);
+    client.revoke(&later);
+    env.ledger().with_mut(|l| l.sequence_number += 1);
+    client.extend_ttl(&id);
+    assert_eq!(ttl(), RENEW_TO);
+    client.extend_ttl(&id);
+    assert_eq!(ttl(), RENEW_TO);
+    env.ledger()
+        .with_mut(|l| l.sequence_number += RENEW_TO - RENEW_THRESHOLD);
+    // Two missed weekly executions: next run at day 21, still inside 30 days.
+    env.ledger()
+        .with_mut(|l| l.sequence_number += 21 * LEDGERS_PER_DAY);
+    env.set_auths(&[]);
+    client.extend_ttl(&id);
+    client.extend_ttl(&later);
+    assert_eq!(ttl(), RENEW_TO);
+    assert_eq!(
+        client.get_attestation(&later).unwrap().status,
+        AttestationStatus::Revoked
+    );
+}
+
+#[test]
+fn renewal_adapts_to_short_environment_limits() {
+    let (env, admin, contract, id) = setup();
+    env.ledger().with_mut(|l| {
+        l.max_entry_ttl = 400;
+        l.min_persistent_entry_ttl = 40;
+    });
+    env.mock_all_auths();
+    attest(&env, &contract, &admin, &id);
+    let key = DataKey::Attestation(id.clone());
+    let target = env.storage().max_ttl();
+    assert_eq!(
+        env.as_contract(&contract, || env.storage().persistent().get_ttl(&key)),
+        target
+    );
+    env.ledger()
+        .with_mut(|l| l.sequence_number += target - target / 4);
+    env.set_auths(&[]);
+    JadeAttestationClient::new(&env, &contract).extend_ttl(&id);
+    assert_eq!(
+        env.as_contract(&contract, || env.storage().persistent().get_ttl(&key)),
+        target
     );
 }

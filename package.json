@@ -24,7 +24,13 @@
     "research:sources": "tsx scripts/research-environmental-sources.ts",
     "research:geometry": "pnpm build:packages && tsx scripts/research-geometry.ts",
     "test:live": "pnpm build:packages && tsx scripts/verify-environmental-api.ts",
-    "test:replay": "pnpm build:packages && tsx scripts/replay-environmental-api.ts"
+    "test:replay": "pnpm build:packages && tsx scripts/replay-environmental-api.ts",
+    "demo:testnet": "pnpm build:packages && tsx scripts/demo-testnet.ts",
+    "evidence:verify": "pnpm build:packages && tsx scripts/verify-evidence.ts",
+    "smoke:testnet": "pnpm build:packages && tsx scripts/verify-testnet-receipt.ts",
+    "research:soroban": "pnpm build:packages && tsx scripts/research-soroban.ts",
+    "research:xdr": "pnpm build:packages && tsx scripts/measure-attestation-xdr.ts",
+    "research:archival": "pnpm build:packages && tsx scripts/research-archival.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

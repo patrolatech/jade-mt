@@ -105,3 +105,27 @@ branch is the TTL renewal in Atividade 4, which does not alter the record layout
 - The `validator` field is redundant until a second validator exists.
 - No upper bound is enforced on the hash semantics: `evidence_hash` is any 32 bytes; the
   link to `hashEvidence` is by convention (`@jade/evidence`) and verified off-chain.
+
+## Transaction roles and environmental trust
+
+The isolated demo account is controlled by the local operator through the ignored,
+mode-0600 Testnet identity file. It is set as Admin at deployment and cannot be
+rotated by this contract. It fills three roles in the demo: validator (contract
+authorizer), transaction signer, and fee payer. Those are conceptually independent;
+a production arrangement with a different payer needs valid separate authorization,
+which this minimal adapter deliberately rejects until explicitly implemented.
+
+Any funded account can pay to restore archived state or extend TTL. Paying for
+availability does not grant authorization to issue or revoke. The local archival
+experiment uses a different payer and real enforce-mode negative simulations.
+
+Blockchain integrity binds a recorded commitment, identifier, issuer and result to
+a confirmed transaction. Environmental interpretation still depends on source
+coverage, dates, geometry, processing correctness, methodology approval, key custody
+and retained off-chain evidence. JADE-ENV-0.1 remains draft and the standalone demo
+records `Inconclusive`; it is experimental evidence registration, not certification.
+
+A commodity lot can have repeated environmental evaluations over time, or involve
+multiple plots. Each evaluation needs its own `validationId` and commitment. A future
+lot association must preserve all prior records instead of reusing their IDs; it is
+not equivalent to the existing `property_id`, `plot_id` or area-version fields.

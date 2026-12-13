@@ -8,11 +8,18 @@ use soroban_sdk::{
     String,
 };
 
-// Ledgers close roughly every 5 seconds. The network caps entry TTL at
-// max_entry_ttl (6_312_000 ledgers, about 365 days), so renewal is periodic.
+// Five seconds per ledger is an estimate, not a scheduling guarantee.
+// Effective limits are read from the host for each environment.
+#[cfg(not(feature = "archival-experiment"))]
 const LEDGERS_PER_DAY: u32 = 17_280;
+#[cfg(not(feature = "archival-experiment"))]
 const RENEW_THRESHOLD: u32 = 30 * LEDGERS_PER_DAY;
+#[cfg(feature = "archival-experiment")]
+const RENEW_THRESHOLD: u32 = 32;
+#[cfg(not(feature = "archival-experiment"))]
 const RENEW_TO: u32 = 365 * LEDGERS_PER_DAY;
+#[cfg(feature = "archival-experiment")]
+const RENEW_TO: u32 = 128;
 
 #[contracttype]
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -78,6 +85,17 @@ pub struct JadeAttestation;
 #[contractimpl]
 impl JadeAttestation {
     pub fn __constructor(env: Env, admin: Address) {
+        #[cfg(feature = "archival-experiment")]
+        {
+            let local_network: BytesN<32> = env
+                .crypto()
+                .sha256(&soroban_sdk::Bytes::from_slice(
+                    &env,
+                    b"Standalone Network ; February 2017",
+                ))
+                .into();
+            assert_eq!(env.ledger().network_id(), local_network);
+        }
         admin.require_auth();
         env.storage().instance().set(&DataKey::Admin, &admin);
     }
@@ -135,8 +153,8 @@ impl JadeAttestation {
     }
 
     /// Renews the TTL of an attestation and of the contract instance. Anyone may
-    /// call it: it changes no data and only prepays rent. Archived entries must be
-    /// restored by the client (RestoreFootprint) before this can succeed.
+    /// call it: it changes no data and only prepays rent. Simulation prepares
+    /// restoration of archived entries; only a confirmed transaction restores them.
     pub fn extend_ttl(env: Env, validation_id: String) -> Result<(), Error> {
         let key = DataKey::Attestation(validation_id);
         if !env.storage().persistent().has(&key) {
@@ -170,12 +188,13 @@ impl JadeAttestation {
     }
 
     fn keep_alive(env: &Env, key: &DataKey) {
+        let target = RENEW_TO.min(env.storage().max_ttl());
+        let threshold = RENEW_THRESHOLD.min(target / 4);
         env.storage()
             .persistent()
-            .extend_ttl(key, RENEW_THRESHOLD, RENEW_TO);
-        env.storage()
-            .instance()
-            .extend_ttl(RENEW_THRESHOLD, RENEW_TO);
+            .extend_ttl(key, threshold, target);
+        // Instance extension also extends the Wasm, with independent TTL checks.
+        env.storage().instance().extend_ttl(threshold, target);
     }
 }
 

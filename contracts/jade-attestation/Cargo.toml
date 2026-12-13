@@ -8,6 +8,10 @@ publish.workspace = true
 [lib]
 crate-type = ["cdylib", "rlib"]
 
+[features]
+# Only for the isolated local archival experiment; deployment checks its network.
+archival-experiment = []
+
 [dependencies]
 soroban-sdk.workspace = true
 

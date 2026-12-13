@@ -20,15 +20,18 @@ are 128/64 bytes. There is no key rotation, multi-validator system or upgrade fl
 ## Storage and lifecycle
 
 Instance storage holds the admin; one Persistent entry holds each attestation.
-`attest` and `revoke` renew the attestation and instance TTL to about 365 days
-(threshold 30 days), and `extend_ttl(validation_id)` lets anyone renew without
+`attest` and `revoke` renew the attestation, instance and Wasm TTL up to the
+smaller of 365 days and the environment limit (threshold up to 30 days), and `extend_ttl(validation_id)` lets anyone renew without
 authorization. Reads never extend TTL. Rationale, experiments and policy:
 `docs/research/soroban-storage-ttl.md`; record and auth model:
 `docs/research/attestation-model-v01.md`.
 
-Not covered by native tests: archival, restoration and fees (the test host does not
-model them), Wasm code TTL, and the off-chain restore flow. These need a testnet
-experiment and adapter support in `packages/stellar`.
+Native expiration tests cross the observed live-until boundary but do not prove
+network restoration. `pnpm research:archival` runs two independent archived entries
+through actual automatic and manual restoration on an isolated local network.
+Its `archival-experiment` feature uses a 128-ledger target and rejects non-standalone
+network initialization. The normal `pnpm demo:testnet` build never enables it.
+See the storage document for experiment receipts and limits.
 
 Active authorization tests verify recorded auth trees and reject both an outsider
 address and an unsigned claim to the admin identity.
@@ -47,10 +50,10 @@ cargo build --release --target wasm32v1-none -p jade-attestation
 
 Wasm output: `target/wasm32v1-none/release/jade_attestation.wasm`.
 
-For later network experiments, install the official Stellar CLI and confirm SDK,
-CLI and network protocol compatibility. Funding identities, deployment and binding
-generation are separate activities; no accounts, keys or transactions are created
-by this repository's startup scripts.
+The standalone `pnpm demo:testnet` explicitly creates an isolated Testnet identity,
+funds/deploys when needed and confirms a registration through the pinned JavaScript
+SDK. Ordinary application startup does not publish to Stellar. See
+`docs/research/testnet-demo.md` for credential handling and observed proof.
 
 The SDK macro generates `Self::Error` conversion types that clash with the requested
 `ValidationResult::Error` variant under this Rust compiler. A documented
