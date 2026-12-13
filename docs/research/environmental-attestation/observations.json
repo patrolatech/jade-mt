@@ -1,0 +1,520 @@
+{
+  "composition.json": {
+    "at": "2026-12-12T23:58:26.972Z",
+    "packageMs": 7512.214708,
+    "verifiedMs": 1518.0884590000005,
+    "commit": "0ffdfe2c49d170e46d8d1d9abbb7b0b628d5a025",
+    "execution": "fc02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+    "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+    "files": 4076,
+    "bytes": 1842137886,
+    "inventory": "urn:sha256:6db71dfd2c8d7412381c7606a137f6192b34f6dbef0d1658e40a283b29f27f57"
+  },
+  "issuance.json": {
+    "publicKeySpki": "302a300506032b657003210069bbf730dc856f3639289ca866082f048c58e8876107dcae25bb1e835deb7c37",
+    "elapsedMs": 3.3379170000000613,
+    "heads": [
+      {
+        "at": "2026-12-12T23:58:40.499Z",
+        "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+        "id": "fc02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+        "methodology": "JADE-ENV-0.2-DRAFT",
+        "previous": null,
+        "purpose": "research",
+        "result": "INCONCLUSIVE",
+        "revision": 1,
+        "schema": "jade-publication/1",
+        "status": "Active",
+        "head": "d2727733aad5f6a85773a5ca44b93956d627120246086b67d1ab3ac80bc464e3"
+      },
+      {
+        "at": "2026-12-12T23:58:40.501Z",
+        "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+        "id": "rv02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+        "methodology": "JADE-ENV-0.2-DRAFT",
+        "previous": null,
+        "purpose": "revocation-control",
+        "result": "INCONCLUSIVE",
+        "revision": 1,
+        "schema": "jade-publication/1",
+        "status": "Active",
+        "head": "083977e20ce054cdff3ea6f0a689decec7ca5bd13233eae326d7d446f07e4afe"
+      }
+    ],
+    "signatureBytes": 64
+  },
+  "comparison-active.json": {
+    "phase": "active",
+    "at": "2026-12-12T23:59:38.809Z",
+    "samples": [
+      {
+        "scenario": "P0",
+        "mode": "A",
+        "signatureAndStateMs": 2.4844170000000076,
+        "offchainMs": 2275.6997499999998,
+        "readMs": null,
+        "totalMs": 2275.713208,
+        "status": "Active",
+        "head": "083977e20ce054cdff3ea6f0a689decec7ca5bd13233eae326d7d446f07e4afe",
+        "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103"
+      },
+      {
+        "scenario": "P0",
+        "mode": "B",
+        "signatureAndStateMs": 3.4529999999999745,
+        "offchainMs": 1481.8661670000001,
+        "readMs": 1342.9781670000002,
+        "totalMs": 2824.8580840000004,
+        "status": "Active",
+        "head": "083977e20ce054cdff3ea6f0a689decec7ca5bd13233eae326d7d446f07e4afe",
+        "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103"
+      },
+      {
+        "scenario": "P1",
+        "mode": "A",
+        "snapshot": "Active",
+        "currentStateFromSnapshot": null,
+        "rollbackDetectedWithNewHead": false
+      },
+      {
+        "scenario": "P2",
+        "mode": "B",
+        "readMs": 1247.4069580000005,
+        "remote": {
+          "validationId": "rv02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+          "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+          "methodologyVersion": "JADE-ENV-0.2-DRAFT",
+          "validator": "GCV7JPLNS77G6ZQ5LYEBZZKMMKWAUFYVNNCK22JY6ET7CZNDYE7QKM2L",
+          "result": "INCONCLUSIVE",
+          "status": "Active"
+        }
+      }
+    ]
+  },
+  "comparison-revoked.json": {
+    "phase": "revoked",
+    "at": "2026-12-13T00:00:31.730Z",
+    "samples": [
+      {
+        "scenario": "P0",
+        "mode": "A",
+        "signatureAndStateMs": 2.864832999999976,
+        "offchainMs": 1890.869708,
+        "readMs": null,
+        "totalMs": 1890.883208,
+        "status": "Revoked",
+        "head": "fe53bdd40442078d8fbc27806629f7f6bcdd7f4b39b82b3aeb46e18b935aa613",
+        "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103"
+      },
+      {
+        "scenario": "P0",
+        "mode": "B",
+        "signatureAndStateMs": 1.151915999999801,
+        "offchainMs": 1423.651833,
+        "readMs": 1338.0894589999998,
+        "totalMs": 2761.756083,
+        "status": "Revoked",
+        "head": "fe53bdd40442078d8fbc27806629f7f6bcdd7f4b39b82b3aeb46e18b935aa613",
+        "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103"
+      },
+      {
+        "scenario": "P1",
+        "mode": "A",
+        "snapshot": "Active",
+        "currentStateFromSnapshot": null,
+        "rollbackDetectedWithNewHead": true
+      },
+      {
+        "scenario": "P2",
+        "mode": "B",
+        "readMs": 1266.2035419999993,
+        "remote": {
+          "validationId": "rv02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+          "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+          "methodologyVersion": "JADE-ENV-0.2-DRAFT",
+          "validator": "GCV7JPLNS77G6ZQ5LYEBZZKMMKWAUFYVNNCK22JY6ET7CZNDYE7QKM2L",
+          "result": "INCONCLUSIVE",
+          "status": "Revoked"
+        }
+      }
+    ]
+  },
+  "confirmed-readback.json": {
+    "outcome": "Live state and supplied historical transactions verified",
+    "current": [
+      {
+        "value": {
+          "validationId": "fc02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+          "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+          "methodologyVersion": "JADE-ENV-0.2-DRAFT",
+          "validator": "GCV7JPLNS77G6ZQ5LYEBZZKMMKWAUFYVNNCK22JY6ET7CZNDYE7QKM2L",
+          "result": "INCONCLUSIVE",
+          "status": "Active"
+        },
+        "elapsedMs": 1302.1849999999995,
+        "ledger": 6219276,
+        "liveUntil": 9329659
+      },
+      {
+        "value": {
+          "validationId": "rv02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+          "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+          "methodologyVersion": "JADE-ENV-0.2-DRAFT",
+          "validator": "GCV7JPLNS77G6ZQ5LYEBZZKMMKWAUFYVNNCK22JY6ET7CZNDYE7QKM2L",
+          "result": "INCONCLUSIVE",
+          "status": "Revoked"
+        },
+        "elapsedMs": 1274.1880409999994,
+        "ledger": 6219277,
+        "liveUntil": 9329660
+      }
+    ]
+  },
+  "trials-ven0d7/observations.json": [
+    {
+      "scenario": "intact",
+      "verified": true,
+      "elapsedMs": 1342.089792,
+      "heads": [
+        {
+          "at": "2026-12-12T23:58:40.499Z",
+          "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+          "id": "fc02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+          "methodology": "JADE-ENV-0.2-DRAFT",
+          "previous": null,
+          "purpose": "research",
+          "result": "INCONCLUSIVE",
+          "revision": 1,
+          "schema": "jade-publication/1",
+          "status": "Active",
+          "head": "d2727733aad5f6a85773a5ca44b93956d627120246086b67d1ab3ac80bc464e3"
+        },
+        {
+          "at": "2026-12-12T23:58:40.501Z",
+          "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+          "id": "rv02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+          "methodology": "JADE-ENV-0.2-DRAFT",
+          "previous": null,
+          "purpose": "revocation-control",
+          "result": "INCONCLUSIVE",
+          "revision": 1,
+          "schema": "jade-publication/1",
+          "status": "Active",
+          "head": "083977e20ce054cdff3ea6f0a689decec7ca5bd13233eae326d7d446f07e4afe"
+        }
+      ]
+    },
+    {
+      "scenario": "recovered",
+      "copyMs": 4120.116083000001,
+      "verifyMs": 1560.090709,
+      "verified": true
+    },
+    {
+      "scenario": "source-byte",
+      "rejected": true,
+      "reason": "Artifact hash mismatch: workspace/.data/research/forest-conversion/v1/http/027b691fdc0043917d74601012653c0323cb79482cb8c3541338c7e23a9c4281.bin",
+      "elapsedMs": 27.214582999999948
+    },
+    {
+      "scenario": "derived-result",
+      "rejected": true,
+      "reason": "Artifact hash mismatch: workspace/.data/research/forest-conversion/v1/runs/study-pVL7YB/H04.json",
+      "elapsedMs": 748.4217090000002
+    },
+    {
+      "scenario": "manifest",
+      "rejected": true,
+      "reason": "External commitment mismatch",
+      "elapsedMs": 6.981000000000677
+    },
+    {
+      "scenario": "removed",
+      "rejected": true,
+      "reason": "File set mismatch",
+      "elapsedMs": 22.266083999999864
+    },
+    {
+      "scenario": "methodology",
+      "rejected": true,
+      "reason": "External commitment mismatch",
+      "elapsedMs": 8.194707999999991
+    },
+    {
+      "scenario": "inventory",
+      "rejected": true,
+      "reason": "Inventory commitment mismatch",
+      "elapsedMs": 6.879541000000245
+    },
+    {
+      "scenario": "rewritten-inventory-and-local-hashes",
+      "rejected": true,
+      "reason": "External commitment mismatch",
+      "elapsedMs": 12.539709000000585
+    },
+    {
+      "scenario": "replacement-signature",
+      "internallyConsistent": true,
+      "rejected": true
+    }
+  ],
+  "testnet/research.prepared.json": {
+    "publication": {
+      "id": "fc02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+      "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+      "purpose": "research"
+    },
+    "revoke": false,
+    "transactionHash": "4d53beef3727c1ea8b3cbcbf906cb8a9e518f16657f320c5941392f1f719eae4",
+    "metrics": {
+      "simulationLedger": 6219259,
+      "cpuInstructionBudget": 707396,
+      "diskReadBytes": 0,
+      "writeBytes": 560,
+      "readOnlyEntries": 2,
+      "readWriteEntries": 1,
+      "minResourceFeeStroops": "4213509",
+      "resourceFeeStroops": "4213509",
+      "totalEstimatedFeeStroops": "4213609",
+      "inclusionFeeStroops": "100",
+      "restorePreambleRequired": false,
+      "automaticRestoreEntries": 0
+    },
+    "at": "2026-12-12T23:59:08.568Z"
+  },
+  "testnet/revocation-control.prepared.json": {
+    "publication": {
+      "id": "rv02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+      "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+      "purpose": "revocation-control"
+    },
+    "revoke": false,
+    "transactionHash": "9921f372f10e5a95219d19e4ace68dfc943674734363073447970d5d7114269f",
+    "metrics": {
+      "simulationLedger": 6219260,
+      "cpuInstructionBudget": 707396,
+      "diskReadBytes": 0,
+      "writeBytes": 560,
+      "readOnlyEntries": 2,
+      "readWriteEntries": 1,
+      "minResourceFeeStroops": "4213509",
+      "resourceFeeStroops": "4213509",
+      "totalEstimatedFeeStroops": "4213609",
+      "inclusionFeeStroops": "100",
+      "restorePreambleRequired": false,
+      "automaticRestoreEntries": 0
+    },
+    "at": "2026-12-12T23:59:16.095Z"
+  },
+  "testnet/revoke.prepared.json": {
+    "publication": {
+      "id": "rv02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+      "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+      "purpose": "revocation-control"
+    },
+    "revoke": true,
+    "transactionHash": "7ce654f68b283a57074e7370d949f4f5c68b96da676d70711470b3465bd5f44f",
+    "metrics": {
+      "simulationLedger": 6219270,
+      "cpuInstructionBudget": 742797,
+      "diskReadBytes": 0,
+      "writeBytes": 560,
+      "readOnlyEntries": 2,
+      "readWriteEntries": 1,
+      "minResourceFeeStroops": "9151",
+      "resourceFeeStroops": "9151",
+      "totalEstimatedFeeStroops": "9251",
+      "inclusionFeeStroops": "100",
+      "restorePreambleRequired": false,
+      "automaticRestoreEntries": 0
+    },
+    "at": "2026-12-13T00:00:06.649Z"
+  },
+  "testnet/research.receipt.json": {
+    "config": {
+      "validator": "GCV7JPLNS77G6ZQ5LYEBZZKMMKWAUFYVNNCK22JY6ET7CZNDYE7QKM2L",
+      "contractId": "CAMVAL6SWRUEZ2MAMSYGCWHJOAS6BROZ6L4IDVF6P3TQQVD3UGF3WDW3",
+      "expectedWasmHash": "6075100d95424a94d60280095317d7be09a5da6e4ae45840f4e6300f96b129e0",
+      "rpcUrl": "https://soroban-testnet.stellar.org",
+      "networkPassphrase": "Test SDF Network ; September 2015"
+    },
+    "protocol": 30,
+    "publication": {
+      "id": "fc02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+      "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+      "purpose": "research"
+    },
+    "revoke": false,
+    "transaction": {
+      "transactionHash": "4d53beef3727c1ea8b3cbcbf906cb8a9e518f16657f320c5941392f1f719eae4",
+      "status": "SUCCESS",
+      "ledger": 6219260,
+      "createdAt": "1797119952",
+      "feeChargedStroops": "3660431",
+      "envelopeXdr": "AAAAAgAAAACr9L1tl/5vZh1eCBzlTGKsChcVa0StaTjxJ/Flo8E/BQBAS2kAWNy3AAAACwAAAAEAAAAAAAAAAAAAAABrHeBEAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABGVAv0rRoTOmAZLBhWOlwJeDF2fL4gdS+fucIVHuhi7sAAAAGYXR0ZXN0AAAAAAAFAAAADgAAAEVmYzAyLTEyOWUyZWRhZmEyMTk3ZTA0ZTNhM2FkY2ZjNmU5YzY2ZTQxZjAwNGU2ZWIzZmM4ZWRlNmZiZWZjZTJhYWFjOTUAAAAAAAANAAAAIEXWOpeVl05om8gQMKW/7v3xnMswEcco4N0s+TT3CPEDAAAADgAAABJKQURFLUVOVi0wLjItRFJBRlQAAAAAABAAAAABAAAAAQAAAA8AAAAMSW5jb25jbHVzaXZlAAAAEgAAAAAAAAAAq/S9bZf+b2YdXggc5UxirAoXFWtErWk48SfxZaPBPwUAAAABAAAAAAAAAAAAAAABGVAv0rRoTOmAZLBhWOlwJeDF2fL4gdS+fucIVHuhi7sAAAAGYXR0ZXN0AAAAAAAFAAAADgAAAEVmYzAyLTEyOWUyZWRhZmEyMTk3ZTA0ZTNhM2FkY2ZjNmU5YzY2ZTQxZjAwNGU2ZWIzZmM4ZWRlNmZiZWZjZTJhYWFjOTUAAAAAAAANAAAAIEXWOpeVl05om8gQMKW/7v3xnMswEcco4N0s+TT3CPEDAAAADgAAABJKQURFLUVOVi0wLjItRFJBRlQAAAAAABAAAAABAAAAAQAAAA8AAAAMSW5jb25jbHVzaXZlAAAAEgAAAAAAAAAAq/S9bZf+b2YdXggc5UxirAoXFWtErWk48SfxZaPBPwUAAAAAAAAAAQAAAAAAAAACAAAABgAAAAEZUC/StGhM6YBksGFY6XAl4MXZ8viB1L5+5whUe6GLuwAAABQAAAABAAAAB2B1EA2VQkqU1gKACVMX174JpdpuSuRYQPTmMA+WsSngAAAAAQAAAAYAAAABGVAv0rRoTOmAZLBhWOlwJeDF2fL4gdS+fucIVHuhi7sAAAAQAAAAAQAAAAIAAAAPAAAAC0F0dGVzdGF0aW9uAAAAAA4AAABFZmMwMi0xMjllMmVkYWZhMjE5N2UwNGUzYTNhZGNmYzZlOWM2NmU0MWYwMDRlNmViM2ZjOGVkZTZmYmVmY2UyYWFhYzk1AAAAAAAAAQAKy0QAAAAAAAACMAAAAAAAQEsFAAAAAaPBPwUAAABAyima7Qi1G1qPVyymOuaDMNHKlzfZj6Aqs58iVI1O1k2tGlfe80ORtgELTVMRgV83U+XcIbFlDWkutJa9Lr0tBg==",
+      "resultXdr": "AAAAAAA32o8AAAAAAAAAAQAAAAAAAAAYAAAAAGjQPizoJcy5w2a2ICYNYGq4rpM71Riw/flNGB3Vcb55AAAAAA=="
+    },
+    "readback": {
+      "value": {
+        "validationId": "fc02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+        "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+        "methodologyVersion": "JADE-ENV-0.2-DRAFT",
+        "validator": "GCV7JPLNS77G6ZQ5LYEBZZKMMKWAUFYVNNCK22JY6ET7CZNDYE7QKM2L",
+        "result": "INCONCLUSIVE",
+        "status": "Active"
+      },
+      "elapsedMs": 1264.336625,
+      "ledger": 6219260,
+      "liveUntil": 9329659
+    },
+    "simulateMs": 571.7840840000008,
+    "submitConfirmMs": 4092.2289170000004,
+    "totalMs": 6289.473417000001,
+    "at": "2026-12-12T23:59:14.284Z"
+  },
+  "testnet/revocation-control.receipt.json": {
+    "config": {
+      "validator": "GCV7JPLNS77G6ZQ5LYEBZZKMMKWAUFYVNNCK22JY6ET7CZNDYE7QKM2L",
+      "contractId": "CAMVAL6SWRUEZ2MAMSYGCWHJOAS6BROZ6L4IDVF6P3TQQVD3UGF3WDW3",
+      "expectedWasmHash": "6075100d95424a94d60280095317d7be09a5da6e4ae45840f4e6300f96b129e0",
+      "rpcUrl": "https://soroban-testnet.stellar.org",
+      "networkPassphrase": "Test SDF Network ; September 2015"
+    },
+    "protocol": 30,
+    "publication": {
+      "id": "rv02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+      "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+      "purpose": "revocation-control"
+    },
+    "revoke": false,
+    "transaction": {
+      "transactionHash": "9921f372f10e5a95219d19e4ace68dfc943674734363073447970d5d7114269f",
+      "status": "SUCCESS",
+      "ledger": 6219261,
+      "createdAt": "1797119957",
+      "feeChargedStroops": "3660431",
+      "envelopeXdr": "AAAAAgAAAACr9L1tl/5vZh1eCBzlTGKsChcVa0StaTjxJ/Flo8E/BQBAS2kAWNy3AAAADAAAAAEAAAAAAAAAAAAAAABrHeBLAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABGVAv0rRoTOmAZLBhWOlwJeDF2fL4gdS+fucIVHuhi7sAAAAGYXR0ZXN0AAAAAAAFAAAADgAAAEVydjAyLTEyOWUyZWRhZmEyMTk3ZTA0ZTNhM2FkY2ZjNmU5YzY2ZTQxZjAwNGU2ZWIzZmM4ZWRlNmZiZWZjZTJhYWFjOTUAAAAAAAANAAAAIEXWOpeVl05om8gQMKW/7v3xnMswEcco4N0s+TT3CPEDAAAADgAAABJKQURFLUVOVi0wLjItRFJBRlQAAAAAABAAAAABAAAAAQAAAA8AAAAMSW5jb25jbHVzaXZlAAAAEgAAAAAAAAAAq/S9bZf+b2YdXggc5UxirAoXFWtErWk48SfxZaPBPwUAAAABAAAAAAAAAAAAAAABGVAv0rRoTOmAZLBhWOlwJeDF2fL4gdS+fucIVHuhi7sAAAAGYXR0ZXN0AAAAAAAFAAAADgAAAEVydjAyLTEyOWUyZWRhZmEyMTk3ZTA0ZTNhM2FkY2ZjNmU5YzY2ZTQxZjAwNGU2ZWIzZmM4ZWRlNmZiZWZjZTJhYWFjOTUAAAAAAAANAAAAIEXWOpeVl05om8gQMKW/7v3xnMswEcco4N0s+TT3CPEDAAAADgAAABJKQURFLUVOVi0wLjItRFJBRlQAAAAAABAAAAABAAAAAQAAAA8AAAAMSW5jb25jbHVzaXZlAAAAEgAAAAAAAAAAq/S9bZf+b2YdXggc5UxirAoXFWtErWk48SfxZaPBPwUAAAAAAAAAAQAAAAAAAAACAAAABgAAAAEZUC/StGhM6YBksGFY6XAl4MXZ8viB1L5+5whUe6GLuwAAABQAAAABAAAAB2B1EA2VQkqU1gKACVMX174JpdpuSuRYQPTmMA+WsSngAAAAAQAAAAYAAAABGVAv0rRoTOmAZLBhWOlwJeDF2fL4gdS+fucIVHuhi7sAAAAQAAAAAQAAAAIAAAAPAAAAC0F0dGVzdGF0aW9uAAAAAA4AAABFcnYwMi0xMjllMmVkYWZhMjE5N2UwNGUzYTNhZGNmYzZlOWM2NmU0MWYwMDRlNmViM2ZjOGVkZTZmYmVmY2UyYWFhYzk1AAAAAAAAAQAKy0QAAAAAAAACMAAAAAAAQEsFAAAAAaPBPwUAAABAhwj75yJHJHqp5anpI9bFjGNqvkgH47hCsvOI40PoMbq7Km0WAHHBNgxzuB+DzjvQxI0zzdxce5VBaXSAdmgECw==",
+      "resultXdr": "AAAAAAA32o8AAAAAAAAAAQAAAAAAAAAYAAAAAOx/JupmBxTPHLSC2DOaurnG7+0DVB2jzl5B2TWpiddpAAAAAA=="
+    },
+    "readback": {
+      "value": {
+        "validationId": "rv02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+        "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+        "methodologyVersion": "JADE-ENV-0.2-DRAFT",
+        "validator": "GCV7JPLNS77G6ZQ5LYEBZZKMMKWAUFYVNNCK22JY6ET7CZNDYE7QKM2L",
+        "result": "INCONCLUSIVE",
+        "status": "Active"
+      },
+      "elapsedMs": 1275.6883340000022,
+      "ledger": 6219261,
+      "liveUntil": 9329660
+    },
+    "simulateMs": 549.0684579999979,
+    "submitConfirmMs": 1724.223291000002,
+    "totalMs": 3910.6344580000004,
+    "at": "2026-12-12T23:59:19.456Z"
+  },
+  "testnet/revoke.receipt.json": {
+    "config": {
+      "validator": "GCV7JPLNS77G6ZQ5LYEBZZKMMKWAUFYVNNCK22JY6ET7CZNDYE7QKM2L",
+      "contractId": "CAMVAL6SWRUEZ2MAMSYGCWHJOAS6BROZ6L4IDVF6P3TQQVD3UGF3WDW3",
+      "expectedWasmHash": "6075100d95424a94d60280095317d7be09a5da6e4ae45840f4e6300f96b129e0",
+      "rpcUrl": "https://soroban-testnet.stellar.org",
+      "networkPassphrase": "Test SDF Network ; September 2015"
+    },
+    "protocol": 30,
+    "publication": {
+      "id": "rv02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+      "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+      "purpose": "revocation-control"
+    },
+    "revoke": true,
+    "transaction": {
+      "transactionHash": "7ce654f68b283a57074e7370d949f4f5c68b96da676d70711470b3465bd5f44f",
+      "status": "SUCCESS",
+      "ledger": 6219272,
+      "createdAt": "1797120012",
+      "feeChargedStroops": "4386",
+      "envelopeXdr": "AAAAAgAAAACr9L1tl/5vZh1eCBzlTGKsChcVa0StaTjxJ/Flo8E/BQAAJCMAWNy3AAAADQAAAAEAAAAAAAAAAAAAAABrHeB+AAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABGVAv0rRoTOmAZLBhWOlwJeDF2fL4gdS+fucIVHuhi7sAAAAGcmV2b2tlAAAAAAABAAAADgAAAEVydjAyLTEyOWUyZWRhZmEyMTk3ZTA0ZTNhM2FkY2ZjNmU5YzY2ZTQxZjAwNGU2ZWIzZmM4ZWRlNmZiZWZjZTJhYWFjOTUAAAAAAAABAAAAAAAAAAAAAAABGVAv0rRoTOmAZLBhWOlwJeDF2fL4gdS+fucIVHuhi7sAAAAGcmV2b2tlAAAAAAABAAAADgAAAEVydjAyLTEyOWUyZWRhZmEyMTk3ZTA0ZTNhM2FkY2ZjNmU5YzY2ZTQxZjAwNGU2ZWIzZmM4ZWRlNmZiZWZjZTJhYWFjOTUAAAAAAAAAAAAAAQAAAAAAAAACAAAABgAAAAEZUC/StGhM6YBksGFY6XAl4MXZ8viB1L5+5whUe6GLuwAAABQAAAABAAAAB2B1EA2VQkqU1gKACVMX174JpdpuSuRYQPTmMA+WsSngAAAAAQAAAAYAAAABGVAv0rRoTOmAZLBhWOlwJeDF2fL4gdS+fucIVHuhi7sAAAAQAAAAAQAAAAIAAAAPAAAAC0F0dGVzdGF0aW9uAAAAAA4AAABFcnYwMi0xMjllMmVkYWZhMjE5N2UwNGUzYTNhZGNmYzZlOWM2NmU0MWYwMDRlNmViM2ZjOGVkZTZmYmVmY2UyYWFhYzk1AAAAAAAAAQALVY0AAAAAAAACMAAAAAAAACO/AAAAAaPBPwUAAABAHWyY2uFkezEHm0abPHM4VAd1PJi5tvpwak8d2OtGJXkBFlFMBsWXf6A+OK+CtWFpP6Xy0VYbPa4csB6fsXXFCg==",
+      "resultXdr": "AAAAAAAAESIAAAAAAAAAAQAAAAAAAAAYAAAAALmCrjTTrL74AogVCdkPf92jzyR8WSihxaVde/7tuqsjAAAAAA=="
+    },
+    "readback": {
+      "value": {
+        "validationId": "rv02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+        "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+        "methodologyVersion": "JADE-ENV-0.2-DRAFT",
+        "validator": "GCV7JPLNS77G6ZQ5LYEBZZKMMKWAUFYVNNCK22JY6ET7CZNDYE7QKM2L",
+        "result": "INCONCLUSIVE",
+        "status": "Revoked"
+      },
+      "elapsedMs": 1274.604083000002,
+      "ledger": 6219272,
+      "liveUntil": 9329660
+    },
+    "simulateMs": 544.5185419999998,
+    "submitConfirmMs": 6439.518916999999,
+    "totalMs": 8620.077875,
+    "at": "2026-12-13T00:00:14.724Z"
+  },
+  "testnet/offchain-revocation.json": {
+    "state": {
+      "at": "2026-12-13T00:00:04.816Z",
+      "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+      "id": "rv02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+      "methodology": "JADE-ENV-0.2-DRAFT",
+      "previous": "083977e20ce054cdff3ea6f0a689decec7ca5bd13233eae326d7d446f07e4afe",
+      "purpose": "revocation-control",
+      "result": "INCONCLUSIVE",
+      "revision": 2,
+      "schema": "jade-publication/1",
+      "status": "Revoked",
+      "head": "fe53bdd40442078d8fbc27806629f7f6bcdd7f4b39b82b3aeb46e18b935aa613"
+    },
+    "elapsedMs": 13.969959000000017
+  },
+  "lookup-primary": {
+    "config": {
+      "validator": "GCV7JPLNS77G6ZQ5LYEBZZKMMKWAUFYVNNCK22JY6ET7CZNDYE7QKM2L",
+      "contractId": "CAMVAL6SWRUEZ2MAMSYGCWHJOAS6BROZ6L4IDVF6P3TQQVD3UGF3WDW3",
+      "expectedWasmHash": "6075100d95424a94d60280095317d7be09a5da6e4ae45840f4e6300f96b129e0",
+      "rpcUrl": "https://soroban-testnet.stellar.org",
+      "networkPassphrase": "Test SDF Network ; September 2015"
+    },
+    "value": {
+      "validationId": "fc02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+      "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+      "methodologyVersion": "JADE-ENV-0.2-DRAFT",
+      "validator": "GCV7JPLNS77G6ZQ5LYEBZZKMMKWAUFYVNNCK22JY6ET7CZNDYE7QKM2L",
+      "result": "INCONCLUSIVE",
+      "status": "Active"
+    }
+  },
+  "lookup-control": {
+    "config": {
+      "validator": "GCV7JPLNS77G6ZQ5LYEBZZKMMKWAUFYVNNCK22JY6ET7CZNDYE7QKM2L",
+      "contractId": "CAMVAL6SWRUEZ2MAMSYGCWHJOAS6BROZ6L4IDVF6P3TQQVD3UGF3WDW3",
+      "expectedWasmHash": "6075100d95424a94d60280095317d7be09a5da6e4ae45840f4e6300f96b129e0",
+      "rpcUrl": "https://soroban-testnet.stellar.org",
+      "networkPassphrase": "Test SDF Network ; September 2015"
+    },
+    "value": {
+      "validationId": "rv02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+      "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+      "methodologyVersion": "JADE-ENV-0.2-DRAFT",
+      "validator": "GCV7JPLNS77G6ZQ5LYEBZZKMMKWAUFYVNNCK22JY6ET7CZNDYE7QKM2L",
+      "result": "INCONCLUSIVE",
+      "status": "Revoked"
+    }
+  },
+  "delivery": {
+    "archiveSha256": "01a238fd428e7f250cd3c6e35320a13be6861988dccb075891bd87688448b43f",
+    "kitSha256": "d2469c4da49cdc78d157dd88c1a242880e513a6b2da21cac4e17f82cb6dc11cc",
+    "offlineVerification": {
+      "bundleMs": 1939.427708,
+      "totalMs": 1942.843416,
+      "sha256": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+      "count": 4076,
+      "volume": 1842137886
+    }
+  }
+}

@@ -1,0 +1,2463 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "JADE-MT P03 • uma linha JSONL da avaliação técnica",
+  "definitions": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "counter": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "num": {
+      "type": "number",
+      "minimum": 0
+    },
+    "pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "yesNo": {
+      "type": "boolean"
+    },
+    "utc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "day": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+    },
+    "state": {
+      "enum": ["Active", "Revoked"]
+    },
+    "outcome": {
+      "enum": ["INCONCLUSIVE", "PASS", "FAIL"]
+    },
+    "task": {
+      "enum": ["K", "S", "A", "V"]
+    },
+    "experiment": {
+      "enum": ["E1", "E2", "E3", "E4", "E5"]
+    },
+    "fee": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "data_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "protocolHash": {
+          "$ref": "#/definitions/sha256"
+        },
+        "planHash": {
+          "$ref": "#/definitions/sha256"
+        },
+        "selectionHash": {
+          "$ref": "#/definitions/sha256"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "dirty": {
+          "type": "boolean"
+        },
+        "treeHash": {
+          "$ref": "#/definitions/sha256"
+        },
+        "lockHash": {
+          "$ref": "#/definitions/sha256"
+        },
+        "processingHash": {
+          "$ref": "#/definitions/sha256"
+        },
+        "environmentHash": {
+          "$ref": "#/definitions/sha256"
+        },
+        "scriptInventoryHash": {
+          "$ref": "#/definitions/sha256"
+        },
+        "methodology": {
+          "const": "JADE-ENV-0.1"
+        },
+        "methodologyStatus": {
+          "const": "draft"
+        },
+        "signedBaselineRef": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "approvalRef": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "seedRef": {
+          "$ref": "#/definitions/id"
+        },
+        "frozenAt": {
+          "$ref": "#/definitions/utc"
+        },
+        "partition": {
+          "enum": ["development", "reserved", "bench"]
+        }
+      },
+      "required": [
+        "protocolHash",
+        "planHash",
+        "selectionHash",
+        "commit",
+        "dirty",
+        "treeHash",
+        "lockHash",
+        "processingHash",
+        "environmentHash",
+        "scriptInventoryHash",
+        "methodology",
+        "methodologyStatus",
+        "signedBaselineRef",
+        "approvalRef",
+        "seedRef",
+        "frozenAt",
+        "partition"
+      ]
+    },
+    "data_selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "caseId": {
+          "$ref": "#/definitions/id"
+        },
+        "groupId": {
+          "$ref": "#/definitions/id"
+        },
+        "stratum": {
+          "$ref": "#/definitions/id"
+        },
+        "origin": {
+          "enum": ["synthetic", "capture", "historical"]
+        },
+        "inputHash": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selectionRank": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eligible": {
+          "type": "boolean"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reference": {
+          "enum": ["constructed", "archived", "independent", "none"]
+        },
+        "referenceRef": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cutoff": {
+          "$ref": "#/definitions/day"
+        },
+        "assessmentEnd": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/day"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rightsRef": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "caseId",
+        "groupId",
+        "stratum",
+        "origin",
+        "inputHash",
+        "selectionRank",
+        "eligible",
+        "reason",
+        "reference",
+        "referenceRef",
+        "cutoff",
+        "assessmentEnd",
+        "rightsRef"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "eligible": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reason": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "inputHash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "rightsRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "reference": {
+                "const": "independent"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "referenceRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "data_attempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attemptId": {
+          "$ref": "#/definitions/id"
+        },
+        "caseId": {
+          "$ref": "#/definitions/id"
+        },
+        "originalUuid": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "currentUuid": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parentId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "experiment": {
+          "$ref": "#/definitions/experiment"
+        },
+        "scenario": {
+          "$ref": "#/definitions/id"
+        },
+        "mode": {
+          "enum": ["draft", "injected", "offline", "controlled", "testnet"]
+        },
+        "arm": {
+          "enum": ["L0", "L1", "NA"]
+        },
+        "pairId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "environmentHash": {
+          "$ref": "#/definitions/sha256"
+        },
+        "processingHash": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "started": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/utc"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ended": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/utc"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": ["scheduled", "completed", "failed", "blocked", "censored"]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "http": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 599
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/outcome"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "methodologyStatus": {
+          "anyOf": [
+            {
+              "const": "draft"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "issueCodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/id"
+          }
+        },
+        "eventsFound": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/counter"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourcesPlanned": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/id"
+          }
+        },
+        "sourcesReceived": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/id"
+          }
+        },
+        "deadlineMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rawHash": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "attemptId",
+        "caseId",
+        "originalUuid",
+        "currentUuid",
+        "parentId",
+        "experiment",
+        "scenario",
+        "mode",
+        "arm",
+        "pairId",
+        "repeat",
+        "order",
+        "environmentHash",
+        "processingHash",
+        "started",
+        "ended",
+        "status",
+        "reason",
+        "http",
+        "error",
+        "result",
+        "methodologyStatus",
+        "issueCodes",
+        "eventsFound",
+        "sourcesPlanned",
+        "sourcesReceived",
+        "deadlineMs",
+        "rawHash"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "not": {
+                  "const": "injected"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "result": {
+                "anyOf": [
+                  {
+                    "const": "INCONCLUSIVE"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "injected"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "experiment": {
+                "const": "E1"
+              },
+              "methodologyStatus": {
+                "const": "draft"
+              },
+              "scenario": {
+                "type": "string",
+                "pattern": "^C(0[1-9]|1[0-2])$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": ["failed", "blocked", "censored"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reason": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+              },
+              "result": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": ["scheduled", "blocked"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "started": {
+                "const": null
+              },
+              "ended": {
+                "const": null
+              },
+              "http": {
+                "const": null
+              },
+              "result": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "started": {
+                "$ref": "#/definitions/utc"
+              },
+              "ended": {
+                "$ref": "#/definitions/utc"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "http": {
+                "type": "integer",
+                "minimum": 400
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "result": {
+                "const": null
+              },
+              "error": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+              },
+              "status": {
+                "const": "failed"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "http": {
+                "const": 503
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "error": {
+                "const": "SOURCE_UNAVAILABLE"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "arm": {
+                "enum": ["L0", "L1"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "pairId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "result": {
+                "type": "string"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "completed"
+              },
+              "currentUuid": {
+                "$ref": "#/definitions/uuid"
+              },
+              "methodologyStatus": {
+                "const": "draft"
+              },
+              "eventsFound": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "experiment": {
+                "const": "E1"
+              },
+              "status": {
+                "const": "completed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "result": {
+                "$ref": "#/definitions/outcome"
+              },
+              "http": {
+                "const": 200
+              }
+            }
+          }
+        }
+      ]
+    },
+    "data_artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attemptId": {
+          "$ref": "#/definitions/id"
+        },
+        "assetId": {
+          "$ref": "#/definitions/id"
+        },
+        "kind": {
+          "enum": [
+            "request",
+            "geometry",
+            "page",
+            "receipt",
+            "result",
+            "failure",
+            "report",
+            "issue",
+            "inventory",
+            "manifest",
+            "marker",
+            "signature",
+            "status",
+            "backup",
+            "rule",
+            "environment",
+            "simulation",
+            "transaction",
+            "other"
+          ]
+        },
+        "role": {
+          "enum": ["expected", "observed", "tampered", "restored"]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "layer": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "editionRef": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retrieved": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/utc"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "receiptHash": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage": {
+          "anyOf": [
+            {
+              "enum": ["sufficient", "insufficient", "unknown"]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverageReasonRef": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rawHash": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "byteLength": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/counter"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locatorRef": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "attemptId",
+        "assetId",
+        "kind",
+        "role",
+        "source",
+        "layer",
+        "editionRef",
+        "page",
+        "retrieved",
+        "receiptHash",
+        "coverage",
+        "coverageReasonRef",
+        "rawHash",
+        "byteLength",
+        "available",
+        "reason",
+        "locatorRef"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "available": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rawHash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "byteLength": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "locatorRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "rawHash": {
+                "const": null
+              },
+              "byteLength": {
+                "const": null
+              },
+              "reason": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "page"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+              },
+              "layer": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+              },
+              "page": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "enum": ["PRODES", "DETER"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "coverage": {
+                "anyOf": [
+                  {
+                    "enum": ["unknown", "insufficient"]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "data_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attemptId": {
+          "$ref": "#/definitions/id"
+        },
+        "role": {
+          "enum": ["expected", "observed", "restored"]
+        },
+        "source": {
+          "$ref": "#/definitions/id"
+        },
+        "layer": {
+          "$ref": "#/definitions/id"
+        },
+        "eventRef": {
+          "$ref": "#/definitions/id"
+        },
+        "pageHash": {
+          "$ref": "#/definitions/sha256"
+        },
+        "featureIndex": {
+          "$ref": "#/definitions/counter"
+        },
+        "classRef": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "basis": {
+          "enum": ["observation", "occurrence", "prodes-year", "unknown"]
+        },
+        "precision": {
+          "enum": ["day", "month", "year", "unknown"]
+        },
+        "rawDateRef": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reportYear": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9999
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "areaM2": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/num"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "percent": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/pct"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "positive": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/yesNo"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "issueCodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/id"
+          }
+        },
+        "issueRef": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "missingReason": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "attemptId",
+        "role",
+        "source",
+        "layer",
+        "eventRef",
+        "pageHash",
+        "featureIndex",
+        "classRef",
+        "basis",
+        "precision",
+        "rawDateRef",
+        "reportYear",
+        "areaM2",
+        "percent",
+        "positive",
+        "issueCodes",
+        "issueRef",
+        "missingReason"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "areaM2": {
+                "const": null
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "positive": {
+                "const": null
+              },
+              "percent": {
+                "const": null
+              },
+              "missingReason": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "percent": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "positive": {
+                "type": "boolean"
+              },
+              "missingReason": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "areaM2": {
+                "const": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "positive": {
+                "const": false
+              },
+              "percent": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "areaM2": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "positive": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "issueCodes": {
+                "type": "array",
+                "contains": {
+                  "const": "INVALID_EVENT_GEOMETRY"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "areaM2": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "const": "prodes-year"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "precision": {
+                "const": "year"
+              },
+              "reportYear": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "PRODES"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "basis": {
+                "enum": ["observation", "prodes-year", "unknown"]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "DETER"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "basis": {
+                "enum": ["observation", "unknown"]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "data_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attemptId": {
+          "$ref": "#/definitions/id"
+        },
+        "checkId": {
+          "$ref": "#/definitions/id"
+        },
+        "targetRef": {
+          "$ref": "#/definitions/id"
+        },
+        "criterion": {
+          "$ref": "#/definitions/id"
+        },
+        "expectedRef": {
+          "$ref": "#/definitions/id"
+        },
+        "observedRef": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "trustedDigest": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mutation": {
+          "anyOf": [
+            {
+              "enum": [
+                "M0",
+                "M1",
+                "M2",
+                "M3",
+                "M4",
+                "M5",
+                "M6",
+                "M7",
+                "M8",
+                "M9"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "preHash": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "postHash": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected": {
+          "$ref": "#/definitions/id"
+        },
+        "observed": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verdict": {
+          "enum": [
+            "match",
+            "mismatch",
+            "unavailable",
+            "blocked",
+            "not_applicable"
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "attemptId",
+        "checkId",
+        "targetRef",
+        "criterion",
+        "expectedRef",
+        "observedRef",
+        "trustedDigest",
+        "mutation",
+        "preHash",
+        "postHash",
+        "stage",
+        "expected",
+        "observed",
+        "verdict",
+        "reason"
+      ]
+    },
+    "data_pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pairId": {
+          "$ref": "#/definitions/id"
+        },
+        "originalUuid": {
+          "$ref": "#/definitions/uuid"
+        },
+        "scenario": {
+          "enum": ["P0", "P1", "P2", "P3", "P4", "P5"]
+        },
+        "epoch": {
+          "$ref": "#/definitions/state"
+        },
+        "repeat": {
+          "enum": [1, 2]
+        },
+        "sequence": {
+          "enum": ["L0-L1", "L1-L0"]
+        },
+        "originalHash": {
+          "$ref": "#/definitions/sha256"
+        },
+        "signedStateHash": {
+          "$ref": "#/definitions/sha256"
+        },
+        "signatureHash": {
+          "$ref": "#/definitions/sha256"
+        },
+        "policyHash": {
+          "$ref": "#/definitions/sha256"
+        },
+        "taskScriptHash": {
+          "$ref": "#/definitions/sha256"
+        },
+        "contextHash": {
+          "$ref": "#/definitions/sha256"
+        },
+        "repo": {
+          "enum": ["online", "offline", "replaced"]
+        },
+        "network": {
+          "enum": ["online", "offline"]
+        },
+        "prior": {
+          "enum": ["none", "digest_signed", "package_signed"]
+        },
+        "referenceRef": {
+          "$ref": "#/definitions/id"
+        },
+        "checkpoint": {
+          "$ref": "#/definitions/utc"
+        },
+        "ledger": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "pairId",
+        "originalUuid",
+        "scenario",
+        "epoch",
+        "repeat",
+        "sequence",
+        "originalHash",
+        "signedStateHash",
+        "signatureHash",
+        "policyHash",
+        "taskScriptHash",
+        "contextHash",
+        "repo",
+        "network",
+        "prior",
+        "referenceRef",
+        "checkpoint",
+        "ledger"
+      ]
+    },
+    "data_task": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attemptId": {
+          "$ref": "#/definitions/id"
+        },
+        "pairId": {
+          "$ref": "#/definitions/id"
+        },
+        "task": {
+          "$ref": "#/definitions/task"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/utc"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/utc"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "durationMs": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/num"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "channel": {
+          "enum": ["local", "repository", "stellar", "combined", "none"]
+        },
+        "digest": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/state"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "proofRef": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ledger": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "present": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/counter"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "required": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/counter"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "answer": {
+          "enum": [
+            "verified",
+            "mismatch",
+            "stale",
+            "unknown",
+            "unavailable",
+            "missing",
+            "blocked",
+            "timeout"
+          ]
+        },
+        "correct": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/yesNo"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "attemptId",
+        "pairId",
+        "task",
+        "start",
+        "end",
+        "durationMs",
+        "channel",
+        "digest",
+        "state",
+        "proofRef",
+        "ledger",
+        "present",
+        "required",
+        "answer",
+        "correct",
+        "reason"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "answer": {
+                "enum": [
+                  "unknown",
+                  "unavailable",
+                  "missing",
+                  "blocked",
+                  "timeout",
+                  "stale"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reason": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "answer": {
+                "const": "verified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "proofRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "task": {
+                "const": "S"
+              },
+              "answer": {
+                "const": "verified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "state": {
+                "$ref": "#/definitions/state"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "task": {
+                "const": "K"
+              },
+              "answer": {
+                "const": "verified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "digest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "data_phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attemptId": {
+          "$ref": "#/definitions/id"
+        },
+        "phaseId": {
+          "$ref": "#/definitions/id"
+        },
+        "parentPhaseId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "task": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/task"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path": {
+          "enum": [
+            "live",
+            "replay",
+            "control",
+            "local",
+            "issue",
+            "revoke",
+            "lookup",
+            "recovery",
+            "maintenance"
+          ]
+        },
+        "phase": {
+          "enum": [
+            "networkMs",
+            "sourcePhaseMs",
+            "geometryMs",
+            "persistenceStartMs",
+            "persistenceCompleteMs",
+            "persistenceFailMs",
+            "totalMs",
+            "read",
+            "compose",
+            "hash",
+            "sign",
+            "version",
+            "verify",
+            "prepare",
+            "simulate",
+            "submit",
+            "confirm",
+            "readback",
+            "lookup",
+            "archive",
+            "restore",
+            "storage",
+            "install",
+            "fund",
+            "other"
+          ]
+        },
+        "clock": {
+          "enum": ["monotonic", "cumulative", "counter", "external"]
+        },
+        "start": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/utc"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/utc"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "durationMs": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/num"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bytes": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/counter"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fetchAttempts": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/counter"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "warmup": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "observed",
+            "failed",
+            "censored",
+            "missing",
+            "not_applicable"
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metricsHash": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "feeEstimated": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/fee"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "feeOffered": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/fee"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "feeCharged": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/fee"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "feeProofRef": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "txRef": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ledger": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "txState": {
+          "anyOf": [
+            {
+              "enum": ["simulated", "pending", "confirmed", "failed", "unknown"]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "costRef": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "attemptId",
+        "phaseId",
+        "parentPhaseId",
+        "task",
+        "path",
+        "phase",
+        "clock",
+        "start",
+        "end",
+        "durationMs",
+        "bytes",
+        "fetchAttempts",
+        "warmup",
+        "status",
+        "reason",
+        "metricsHash",
+        "feeEstimated",
+        "feeOffered",
+        "feeCharged",
+        "feeProofRef",
+        "txRef",
+        "ledger",
+        "txState",
+        "costRef"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "feeCharged": {
+                "type": "string"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "feeProofRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+              },
+              "txRef": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+              },
+              "ledger": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "txState": {
+                "enum": ["confirmed", "failed"]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "not": {
+                  "const": "observed"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reason": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "not_applicable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "durationMs": {
+                "const": null
+              },
+              "bytes": {
+                "const": null
+              },
+              "feeCharged": {
+                "const": null
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "txState": {
+                "const": "simulated"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "feeCharged": {
+                "const": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    "data_recovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attemptId": {
+          "$ref": "#/definitions/id"
+        },
+        "cycleId": {
+          "$ref": "#/definitions/id"
+        },
+        "scenario": {
+          "enum": ["F0", "F1", "F2", "F3", "F4", "F5", "F6"]
+        },
+        "backupRef": {
+          "$ref": "#/definitions/id"
+        },
+        "inventoryHash": {
+          "$ref": "#/definitions/sha256"
+        },
+        "checkpoint": {
+          "$ref": "#/definitions/utc"
+        },
+        "faultAt": {
+          "$ref": "#/definitions/utc"
+        },
+        "confirmedFault": {
+          "type": "boolean"
+        },
+        "stage": {
+          "enum": ["before", "after"]
+        },
+        "historyMs": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/num"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fullMs": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/num"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expectedUuids": {
+          "$ref": "#/definitions/counter"
+        },
+        "intactUuids": {
+          "$ref": "#/definitions/counter"
+        },
+        "requiredAssets": {
+          "$ref": "#/definitions/counter"
+        },
+        "restoredAssets": {
+          "$ref": "#/definitions/counter"
+        },
+        "missingRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/id"
+          }
+        },
+        "orphanRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/id"
+          }
+        },
+        "duplicates": {
+          "$ref": "#/definitions/counter"
+        },
+        "lostVersions": {
+          "$ref": "#/definitions/counter"
+        },
+        "falseSuccess": {
+          "type": "boolean"
+        },
+        "manual": {
+          "type": "boolean"
+        },
+        "censored": {
+          "type": "boolean"
+        },
+        "replayAttemptIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/id"
+          }
+        },
+        "evidenceRef": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "attemptId",
+        "cycleId",
+        "scenario",
+        "backupRef",
+        "inventoryHash",
+        "checkpoint",
+        "faultAt",
+        "confirmedFault",
+        "stage",
+        "historyMs",
+        "fullMs",
+        "expectedUuids",
+        "intactUuids",
+        "requiredAssets",
+        "restoredAssets",
+        "missingRefs",
+        "orphanRefs",
+        "duplicates",
+        "lostVersions",
+        "falseSuccess",
+        "manual",
+        "censored",
+        "replayAttemptIds",
+        "evidenceRef",
+        "reason"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "1.0-rc1"
+    },
+    "seriesId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+    },
+    "recordId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"
+    },
+    "kind": {
+      "enum": [
+        "context",
+        "selection",
+        "attempt",
+        "artifact",
+        "event",
+        "check",
+        "pair",
+        "task",
+        "phase",
+        "recovery"
+      ]
+    },
+    "data": {
+      "type": "object"
+    }
+  },
+  "required": ["version", "seriesId", "recordId", "kind", "data"],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "context"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/definitions/data_context"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "selection"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/definitions/data_selection"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "attempt"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/definitions/data_attempt"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "artifact"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/definitions/data_artifact"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "event"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/definitions/data_event"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "check"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/definitions/data_check"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "pair"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/definitions/data_pair"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "task"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/definitions/data_task"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "phase"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/definitions/data_phase"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "recovery"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "#/definitions/data_recovery"
+          }
+        }
+      }
+    }
+  ]
+}

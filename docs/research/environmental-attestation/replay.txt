@@ -1,0 +1,67 @@
+Verified 12 synthetic cases and 4 archived runs.
+(node:65964) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+H01 [] 1
+H02 [] 1
+H03 [ [ 'DETER', 'DESMATAMENTO_CR', 9 ], [ 'PRODES', 'd2022', 9 ] ] 0
+H04 [
+  [ 'DETER', 'DESMATAMENTO_CR', 9 ],
+  [ 'DETER', 'DESMATAMENTO_CR', 9 ],
+  [ 'DETER', 'DEGRADACAO', 9 ],
+  [ 'DETER', 'CICATRIZ_DE_QUEIMADA', 9 ],
+  [ 'DETER', 'DEGRADACAO', 9 ],
+  [ 'PRODES', 'd2024', 9 ]
+] 1
+H05 [ [ 'DETER', 'DESMATAMENTO_CR', 8 ], [ 'PRODES', 'd2021', 8 ] ] 2
+H06 [ [ 'DETER', 'DESMATAMENTO_CR', 9 ] ] 0
+H07 [ [ 'PRODES', 'd2021', 9 ] ] 0
+H08 [ [ 'PRODES', 'd2022', 9 ] ] 0
+H09 [ [ 'DETER', 'MINERACAO', 7 ] ] 1
+H10 [ [ 'DETER', 'DESMATAMENTO_CR', 9 ], [ 'PRODES', 'd2021', 9 ] ] 0
+H11 [ [ 'DETER', 'CS_GEOMETRICO', 9 ] ] 0
+R01 { '0': 5126567, '1': 1223833 } NoData null 7 ranges 2524 ms
+R03 { '0': 1207493, '1': 534907 } NoData null 6 ranges 1281 ms
+Output <workspace>/.data/research/forest-conversion/v1/runs/study-W24W1l
+(node:65974) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+H01 pixels 0 shifts 0 aligned 0 outside 0 SCL 5555555 []
+H02 pixels 120 shifts 0 aligned 0 outside 0 SCL 4444444 [ 'MARCO_FOREST_SIGNAL' ]
+H03 pixels 57 shifts 9 aligned 5 outside 5 SCL 4455555 [ 'JRC_MAPBIOMAS_2020' ]
+H04 pixels 144 shifts 9 aligned 9 outside 0 SCL 4444445 [ 'MARCO_FOREST_SIGNAL', 'SIGNAL_ON_HISTORICAL_MASK' ]
+H05 pixels 0 shifts 0 aligned 0 outside 0 SCL 4445444 [ 'SIGNAL_ON_HISTORICAL_MASK' ]
+H06 pixels 144 shifts 0 aligned 0 outside 0 SCL 4444445 []
+H07 pixels 144 shifts 9 aligned 0 outside 0 SCL 4444444 []
+H08 pixels 120 shifts 9 aligned 8 outside 8 SCL 4445444 [ 'JRC_MAPBIOMAS_2020' ]
+H09 pixels 144 shifts 0 aligned 0 outside 0 SCL 4544444 [ 'MARCO_FOREST_SIGNAL' ]
+H10 pixels 0 shifts 0 aligned 0 outside 0 SCL 4555555 [ 'JRC_MAPBIOMAS_2020' ]
+H11 pixels 144 shifts 0 aligned 0 outside 0 SCL 4444444 []
+summary.json: OK
+receipts.json: OK
+H01.json: OK
+H02.json: OK
+H03.json: OK
+H04.json: OK
+H05.json: OK
+H06.json: OK
+H07.json: OK
+H08.json: OK
+H09.json: OK
+H10.json: OK
+H11.json: OK
+(node:65980) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:65981) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+23 101 11
+┌─────────┬─────────────┬─────────┬─────────┬─────────┬────────────┬───────────────┬────────────────────┬────────────┬───────────┬───────────┬───────────┐
+│ (index) │ removed     │ signals │ pattern │ unknown │ compatible │ caseConflicts │ casesWithConflicts │ bytes      │ medianMs  │ q1Ms      │ q3Ms      │
+├─────────┼─────────────┼─────────┼─────────┼─────────┼────────────┼───────────────┼────────────────────┼────────────┼───────────┼───────────┼───────────┤
+│ 0       │ 'none'      │ 13      │ 13      │ 0       │ 13         │ 8             │ 7                  │ 1207650395 │ '0.10359' │ '0.10190' │ '0.10496' │
+│ 1       │ 'PRODES'    │ 7       │ 0       │ 13      │ 13         │ 8             │ 7                  │ 1207424001 │ '0.10240' │ '0.10171' │ '0.10361' │
+│ 2       │ 'DETER'     │ 6       │ 13      │ 0       │ 13         │ 8             │ 7                  │ 1207548996 │ '0.10181' │ '0.10111' │ '0.10334' │
+│ 3       │ 'Marco'     │ 13      │ 0       │ 22      │ 22         │ 3             │ 3                  │ 15544934   │ '0.10192' │ '0.10110' │ '0.10337' │
+│ 4       │ 'JRC'       │ 13      │ 0       │ 15      │ 15         │ 5             │ 4                  │ 1192970318 │ '0.10249' │ '0.10180' │ '0.10390' │
+│ 5       │ 'MapBiomas' │ 13      │ 0       │ 22      │ 22         │ 5             │ 4                  │ 1207113331 │ '0.00377' │ '0.00373' │ '0.00400' │
+└─────────┴─────────────┴─────────┴─────────┴─────────┴────────────┴───────────────┴────────────────────┴────────────┴───────────┴───────────┴───────────┘
+1403 requests, 402542549 bytes, 3099 objects, ledger SHA-256: c4dd4a537dc6fb8d106098df3996a9bd1d6ba030409fd996fb816d6b1320d17f
+REPRODUCED
