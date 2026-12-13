@@ -1,4 +1,4 @@
-import canonicalize from 'canonicalize';
+import { canonicalJsonBytes } from './json-bytes.js';
 import type { EvidenceManifestV01 } from '@jade/schemas';
 import type { EvidenceCanonicalizer } from './canonicalize-evidence.js';
 
@@ -9,9 +9,5 @@ import type { EvidenceCanonicalizer } from './canonicalize-evidence.js';
 export const jcsEvidenceCanonicalizer: EvidenceCanonicalizer = (
   manifest: EvidenceManifestV01,
 ): Uint8Array => {
-  const canonicalJson = canonicalize(manifest);
-  if (canonicalJson === undefined) {
-    throw new TypeError('Evidence manifest canonicalized to undefined');
-  }
-  return Buffer.from(canonicalJson, 'utf8');
+  return canonicalJsonBytes(manifest);
 };

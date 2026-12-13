@@ -89,9 +89,9 @@ Verified properties (reproducible from the committed bytes):
 
 ## What remains pending
 
-- Manifest composition and publication (endpoint or batch job) — explicitly
-  out of scope for this stage; contract/attestation work stays with the
-  Blockchain line (activities 3–4).
+- Durable evidence publication remains pending. Standalone composition, offline
+  verification and Testnet registration are implemented by `pnpm demo:testnet`;
+  see `testnet-demo.md`. The historical one-page example above is unchanged.
 - Storage backend for `evidenceUri` (`open-questions.md`).
 - Enabling `PASS`/`FAIL` in the production path requires the approved
   JADE-ENV methodology, not feature flags.

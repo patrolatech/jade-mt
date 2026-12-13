@@ -6,7 +6,7 @@ scientific methodology or implement attestation/storage/TTL research (activities
 3–4). The API still returns INCONCLUSIVE by default and does not build manifests.
 
 The three SHA-256 digests are distinct. They use lowercase 64-character hex.
-The manifest excludes its own `evidenceHash`; the future Stellar adapter must
+The manifest excludes its own `evidenceHash`; the Stellar adapter must
 explicitly convert the digest to `BytesN<32>`.
 
 ## Validation preconditions
@@ -52,7 +52,7 @@ reports preserve configured dataset order (default PRODES, DETER), regardless
 of concurrent request completion. Do not derive order from archive filenames
 or callback completion time.
 
-A future manifest composer emits one `sources[]` entry **per page**, copying
+The standalone manifest composer emits one `sources[]` entry **per page**, copying
 provider, dataset, datasetVersion, layer from its report and retrievedAt and
 payloadHash from its page, flattening report order then page order. Repeated
 provider/dataset entries are intentional. The manifest's existing shape is
@@ -60,13 +60,16 @@ unchanged; full request receipts stay off-chain. No aggregate source digest is
 introduced. `hashPayload(bytes: Uint8Array)` hashes exactly the supplied bytes.
 
 Compatibility: older `terrabrasilis-wfs/0.2` captures hashed UTF-8 re-encoded
-`response.text()`. New captures use `terrabrasilis-wfs/0.3`. Plain valid UTF-8
+`response.text()`. Both `terrabrasilis-wfs/0.3` and `terrabrasilis-wfs/0.4`
+hash response bytes. Version 0.4 retains [source labels](environmental-sources-v01.md#normalized-source-labels-and-lineage)
+without changing the digest input. Plain valid UTF-8
 without a BOM has the same digest. Never relabel or recompute historical receipts;
 a missing original byte sequence cannot be recovered from its old digest.
-Custom/legacy `SourcePageEvidence` producers may omit `bodyBytes`; the archive
-then preserves UTF-8 bytes of `body` and verifies the supplied digest. Raw-byte
-claims apply only when original bytes were captured. Replay reads archive bytes
-without a text round-trip and verifies the original receipt before serving them.
+
+All `SourcePageEvidence` producers must now provide `bodyBytes`, including
+custom sources. Archival rejects text-only input before writing any files.
+Keep legacy receipts under their original acquisition semantics. Replay reads
+archive bytes and verifies the original receipt before serving them.
 
 ## `evidenceHash`
 
@@ -106,6 +109,36 @@ These synthetic tests do not establish scientific accuracy or live coverage.
 
 - Scientific approval of processing/precision and any future normalization.
 - Unicode normalization of free-text fields.
-- Manifest composition and publication integration.
+- Durable publication/storage integration (local bundle composition is implemented).
 - Attestation design, storage/TTL, restoration and costs (activities 3–4).
 - Retention policy, durable backend, and controlled auditor access.
+
+## JSON boundaries and full-bundle verification
+
+JCS canonicalizes property ordering and JSON number/string serialization. It does
+not canonicalize geometrically equivalent rings, CRS, dates, units, Unicode
+normalization, array order or semantic aliases. `é` and `e` plus combining acute
+remain distinct. Astral characters are supported; lone UTF-16 surrogates are
+rejected. UTF-16 code-unit ordering determines object-key order.
+
+Numbers are the IEEE-754 values already held by JavaScript, serialized with
+ECMAScript rules: `-0` becomes `0`, tiny values can use exponents, and no arbitrary
+measurement rounding is added. Distinct arbitrary-precision decimal literals can
+collapse on parse (for example 9007199254740992 and 9007199254740993). The oracle
+API does not promise lossless arbitrary-precision JSON. Preserve original source
+bytes to audit source literals; never reconstruct them from parsed objects.
+Non-finite numbers, BigInt, undefined values, sparse arrays and unsupported objects
+are rejected by the canonical bundle serializer. Event counts must be safe integers.
+
+An absent optional property and an explicit `null` have different commitments.
+Absent/null `evidenceUri` does not establish retrievability; absence of implementation
+metadata limits reproducibility. No verifier should invent omitted values. Older
+manifests remain valid under their schema but are not automatically complete bundles.
+
+The new bundle profile uses the existing nullable/optional `evidenceUri` field as
+an index content address. Its index binds geometry, original source pages, the full
+persisted validation and receipts. Files emitted as canonical JSON must retain exact
+canonical bytes; even whitespace tampering fails this profile's byte verification.
+This stricter file-integrity requirement is separate from JCS's semantic equivalence
+of differently formatted JSON. See `testnet-demo.md` for the external trust-anchor
+requirement and `pnpm evidence:verify`.

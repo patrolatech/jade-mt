@@ -77,7 +77,7 @@ add them by default.
 
 | Candidate                                        | Decision                                     | Why                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | ------------------------------------------------ | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `lotId`                                          | **Do not add**                               | No system in this repo currently models a "lot"/land-parcel entity distinct from `validationId` + `input.geometryHash`. Adding it now would be speculative. Left as an open question for the API/product owner: is there an external land-registry id validations must anchor to?                                                                                                                                                                                                                                                                                    |
+| `lotId`                                          | **Do not add in v0.1**                       | A commodity lot identifier is distinct from `property_id` (property label), `plot_id` (plot label), and an internal area/geometry version. The current API/database already preserve these spatial concepts but have no commodity-lot entity. A future lot-to-validation association should link repeated independent executions and their evidence commitments without overwriting history; defining that business relation belongs to the product/API model.                                                                                                       |
 | Reference/storage URI (`evidenceUri`)            | **Add** — optional, nullable, off-chain only | Without it, hashes are cryptographically verifiable but not practically auditable: nothing in the manifest says where to retrieve the original geometry/source bytes that hash to `geometryHash`/`payloadHash`. This is the one concrete gap found. Nullable because an issuer may not always have retrievable public storage. Overlaps with the already-open question in `docs/research/open-questions.md:40` ("Should evidence initially use S3/MinIO or IPFS?") — the storage backend itself remains that question's scope; this field only reserves the pointer. |
 | `warnings`                                       | **Do not add yet**                           | The distinction between a full `INCONCLUSIVE`/`ERROR` result and a "degraded but still decisive" result is still an open joint decision (`docs/methodology/JADE-ENV-0.1.md`, decision-rule section; `docs/research/open-questions.md:23`). Adding a `warnings` shape now would preempt that decision. Left as an open question.                                                                                                                                                                                                                                      |
 | Implementation version (`implementationVersion`) | **Add** — optional, nullable, off-chain only | Distinguishes the version of the _oracle/evidence codebase_ that produced the manifest from `schema` (manifest format) and `methodology.version` (scientific rule version). Low risk, useful for debugging and reproduction (e.g. tracing a miscalculation to a specific code version) without affecting on-chain footprint.                                                                                                                                                                                                                                         |
@@ -99,8 +99,8 @@ No fields were removed or made optional beyond the two additions above.
 
 ## Open questions carried forward
 
-- `lotId`: does an external land-registry identifier need to be anchored in
-  the manifest? (product/API decision, not blockchain-layer)
+- `lotId`: define the commodity-lot entity and its many-to-many relationship to
+  independently versioned validation records before extending the schema.
 - `warnings`: structure and relationship to `INCONCLUSIVE`/`ERROR`, blocked
   on the joint decision-rule mapping in `docs/methodology/JADE-ENV-0.1.md`
 - Storage backend for `evidenceUri` (S3/MinIO vs IPFS) —
@@ -125,6 +125,7 @@ in the off-chain archive; original input geometry and implementation versions
 must also remain accessible for audit. Hashes cannot replace payload retention,
 and re-fetching a mutable upstream source does not reproduce an older capture.
 
-The existing API persists results and receipts but does not compose manifests.
-The two optional fields remain compatible with older manifests. Activities 3–4
-(attestation design and storage/TTL evaluation) remain pending.
+The existing API persists results and receipts. The standalone demo composes
+manifests in `packages/evidence` without changing the API.
+The two optional fields remain compatible with older manifests. See `testnet-demo.md` and `soroban-storage-ttl.md` for executable evidence and
+network experiments.
