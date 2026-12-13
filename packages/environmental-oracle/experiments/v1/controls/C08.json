@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "features": [],
+  "type": "FeatureCollection",
+  "numberMatched": 0,
+  "numberReturned": 0,
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "EPSG:4326"
+    }
+  }
+}

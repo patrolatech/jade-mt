@@ -1,0 +1,25 @@
+{
+  "synthetic": true,
+  "features": [
+    {
+      "id": "C04-1",
+      "provider": "synthetic",
+      "dataset": "fixture",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-55.6, -12],
+            [-55.4, -12],
+            [-55.4, -11.8],
+            [-55.6, -11.8],
+            [-55.6, -12]
+          ]
+        ]
+      },
+      "observedAt": "2021-01-01",
+      "temporalBasis": "observation",
+      "temporalPrecision": "day"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "synthetic": true,
+  "features": [
+    {
+      "id": "C07-1",
+      "provider": "synthetic",
+      "dataset": "fixture",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-55.4, -12],
+            [-55.2, -12],
+            [-55.2, -11.8],
+            [-55.4, -11.8],
+            [-55.4, -12]
+          ]
+        ]
+      },
+      "observedAt": null,
+      "temporalBasis": "unknown",
+      "temporalPrecision": "unknown"
+    }
+  ]
+}

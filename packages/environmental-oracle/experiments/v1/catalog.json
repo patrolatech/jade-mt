@@ -1,0 +1,306 @@
+{
+  "version": "jade-env-pilot/1",
+  "date": "2026-12-12",
+  "baseCommit": "0ffdfe2c49d170e46d8d1d9abbb7b0b628d5a025",
+  "dirty": true,
+  "scope": {
+    "commodity": "soy",
+    "territory": "MT ∩ bioma Amazônia",
+    "cutoffDate": "2020-12-31",
+    "assessmentEnd": null,
+    "methodology": "JADE-ENV-0.1",
+    "methodologyStatus": "draft",
+    "reviewer": "Gabriel",
+    "approval": null
+  },
+  "controls": "controls.json",
+  "profiles": {
+    "synthetic-v1": {
+      "origin": "JADE-MT, polígonos e estados construídos para C01–C12. C08 simula o transporte WFS.",
+      "permissions": "Fixtures internas para testes e revisão. Sem licença externa presumida.",
+      "crs": "EPSG:4326",
+      "normalizer": "test/2",
+      "receipt": "Bytes versionados, recibo de execução local gerado no teste, sem coleta externa.",
+      "reference": "Construção geométrica e calendário UTC. Casos C01–C08 do protocolo de 01/10/2026 ampliados com C09–C12."
+    },
+    "inpe-wfs": {
+      "origin": "INPE / TerraBrasilis, Programa BiomasBR",
+      "license": "CC BY-SA 4.0",
+      "terms": "https://terrabrasilis.dpi.inpe.br/citacoes-e-licenca-de-uso/",
+      "permissions": "Consulta pública anônima. Insumos JADE de demonstração, acesso local controlado. Sem autorização de publicação deste pacote.",
+      "version": "2.0.0",
+      "datasetVersion": null,
+      "crs": "EPSG:4326",
+      "requestedAdapter": "terrabrasilis-wfs/0.4",
+      "layers": {
+        "PRODES": {
+          "layer": "prodes-legal-amz:yearly_deforestation",
+          "endpoint": "https://terrabrasilis.dpi.inpe.br/geoserver/prodes-legal-amz/wfs",
+          "date": "image_date",
+          "reportingYear": "year",
+          "metadataId": "a5220c18-f7fa-4e3e-b39b-feeb3ccc4830"
+        },
+        "DETER": {
+          "layer": "deter-amz:deter_amz",
+          "endpoint": "https://terrabrasilis.dpi.inpe.br/geoserver/deter-amz/wfs",
+          "date": "view_date",
+          "metadataId": "f2153c4a-915b-48a6-8658-963bdce7366c"
+        }
+      },
+      "boundaryEndpoint": "https://terrabrasilis.dpi.inpe.br/geoserver/ows",
+      "boundaryLayers": [
+        "prodes-amazon-nb:amazon_biome_border",
+        "prodes-amazon-nb:states_amazon_biome"
+      ],
+      "reference": "docs/research/inpe-jade-env-2026-12-12.md"
+    }
+  },
+  "profileChecksums": {
+    "4c50714d29d134d79d7b942387701045770daf091e5c561883e810770d67ad3b.json": "4c50714d29d134d79d7b942387701045770daf091e5c561883e810770d67ad3b",
+    "5f33505732eb31d09a0d29a0f926d5538d3050296802a86e7c583ae1cd54bf91.json": "5f33505732eb31d09a0d29a0f926d5538d3050296802a86e7c583ae1cd54bf91",
+    "6608ca0bfa233cf9491b60cbb9b881b075dfaa960f54d2f31e8ff03405c8f356.json": "6608ca0bfa233cf9491b60cbb9b881b075dfaa960f54d2f31e8ff03405c8f356",
+    "885127d63d36fa6bb4265d198946938f639a882121294df46c08de6ae605a83f.json": "885127d63d36fa6bb4265d198946938f639a882121294df46c08de6ae605a83f",
+    "amazon_biome_border.xml": "14136488e6bd7bd954dd364be261c606d725580ec48fb2109c23f45b4667eb23",
+    "boundary-north.json": "0eff5ae7cb97190bef41f6f861d7597ce80fd7f562303fc61420132d977e3dc8",
+    "boundary-requests.json": "273695d5b56e6b162edc00bffb5e1e2fa6aa9de2a07e62c73af9a8881be2b6c6",
+    "deter-capabilities.xml": "a81680e417ea4f808b21421564d1933c89719d4265c8b3dd2f64fe6c724cc7c2",
+    "deter-metadata.xml": "09eb116876af852b7da93adc582e8f212dc25afece44ebec070681676fc0003d",
+    "deter-schema.xml": "b72286732923f313f6aed9840268368dc828c0baab7bfe2eede5cab15108c83d",
+    "f6848460e479f6a85456ae226f7d8502a8d9152947923b01fec88b4bcef520ef.json": "f6848460e479f6a85456ae226f7d8502a8d9152947923b01fec88b4bcef520ef",
+    "fdf30bd2da3692282381017ece876929e6b5fa01a4b12df45c452e6a44a64e40.json": "fdf30bd2da3692282381017ece876929e6b5fa01a4b12df45c452e6a44a64e40",
+    "prodes-capabilities.xml": "a518440bb38823220fee37c9b0227938e4d7bc991fab2b8601b35a3dddfd2922",
+    "prodes-metadata.xml": "beff9a99774b903a69b867e1f36e34581a1fab0cb4b6f5f8f4924875a0ae1659",
+    "prodes-schema.xml": "3252fbdf9ea30bc99f0a23a50de683ac8aeb1ef1e07f7162b139efe6f8108325",
+    "states_amazon_biome.xml": "2d992c0a173b80492e64805624422998d171fe2501205b82b5071f283e074733",
+    "wfs.xml": "a55790b6e265f5355a0fb5dab5286bca521d9789725001838af09cd33c09de8e"
+  },
+  "historical": [
+    {
+      "id": "H01",
+      "availability": "reported-only",
+      "package": "pacote-capturas-semana-05-09.tar.gz",
+      "sha256": "99c77f70b1bea7d5c5c2dd277d02b228925963f478f18e36467c9675b7d2ec8a",
+      "reference": "https://github.com/patrolatech/jade-mt/pull/33",
+      "inputReported": "docs/examples/validation-input-sinop.json",
+      "reported": {
+        "features": 97,
+        "measurements": 85,
+        "invalid": 12,
+        "baseBytes": 135531
+      },
+      "rights": "Acesso e redistribuição não confirmados",
+      "independentEnvironmentalReference": null
+    }
+  ],
+  "captures": [
+    {
+      "id": "R01",
+      "group": "sinop",
+      "split": "development",
+      "profile": "inpe-wfs",
+      "territoryId": "R01",
+      "origin": "jade-env-20261212-evidencias.zip",
+      "input": "docs/examples/validation-input-sinop.json",
+      "timestamp": "2026-12-12T21:58:39.355Z",
+      "processingVersion": "sha256:6a7c7def76356fb2dd6aef4853d4fddbf9865079f6b702f776036729d8c51715",
+      "git": {
+        "commit": "0ffdfe2c49d170e46d8d1d9abbb7b0b628d5a025",
+        "checkoutDirty": true
+      },
+      "capture": "inventory/R01",
+      "rationale": "Exemplo de conveniência de dezembro extraído de ZIP com hash conhecido. Base de regressão.",
+      "reference": "replay-only",
+      "independentEnvironmentalReference": null,
+      "originalZipSha256": "f450c3b8e8df9c11836aa8fd232396f3370dc0e42918ad28841756c775347510",
+      "files": {
+        "metadata.json": "e19c097f1257d915de999f6c6adfdf0cbbb3e1a9c9c6f41ab7cb68f3179e4f91",
+        "metrics.json": "3ba1f0189392c3da0a7397f904cefe63e232f80ddf87844bdbecc16cad54b95d",
+        "request.json": "d5f9eac0953582318c1406024e9aba09f59bbb8dda72ea7c83956ca4c1d0db52",
+        "result.json": "658da61749ec9e67715f7235f60fd763b019002a5984c4897cdeaf9b858b08ed"
+      },
+      "pages": [
+        {
+          "dataset": "DETER",
+          "receiptHash": "40e34db499bd1488bf516305d809d04e047348dd2e637f06760f9b68cfc4c05d",
+          "payloadHash": "44b135e052ce0736aefe4e9d49817a53d54408e438882fe218ce171f842d57fd",
+          "bytes": 65709,
+          "retrievedAt": "2026-12-12T21:58:38.840Z"
+        },
+        {
+          "dataset": "PRODES",
+          "receiptHash": "8013d46d6ad0422d0ab296cda6726d71289227bf58dfcba7d6a42ffb49fa138e",
+          "payloadHash": "30e92277e5dc8bd5a48a1136c9b71728e3c52eddf309d96a8952280fde1cb8f6",
+          "bytes": 70537,
+          "retrievedAt": "2026-12-12T21:58:34.229Z"
+        }
+      ],
+      "expectedTechnical": {
+        "http": 200,
+        "status": "INCONCLUSIVE",
+        "coverage": "unknown"
+      },
+      "observedForReplay": {
+        "features": 97,
+        "measured": 85,
+        "positive": 83,
+        "invalid": 12,
+        "uncertain": 44
+      }
+    },
+    {
+      "id": "R01b",
+      "group": "sinop",
+      "split": "development",
+      "profile": "inpe-wfs",
+      "territoryId": "R01",
+      "origin": "web-sinop-20261212",
+      "input": "docs/examples/validation-input-sinop.json",
+      "timestamp": "2026-12-12T22:00:15.373Z",
+      "processingVersion": "sha256:6a7c7def76356fb2dd6aef4853d4fddbf9865079f6b702f776036729d8c51715",
+      "git": {
+        "commit": null,
+        "checkoutDirty": null
+      },
+      "capture": "inventory/R01b",
+      "rationale": "Segunda aquisição encontrada do mesmo input. Repetição técnica, commit de origem ausente.",
+      "reference": "replay-only",
+      "independentEnvironmentalReference": null,
+      "files": {
+        "metadata.json": "7beec2033d2fbbc9565b5330b1d18953c42a81f1d2e279d5887f02dac46e4a00",
+        "metrics.json": "c8e66ef8630fb5d95d48ddcd127cef13e1eec85af11568842bdabce708f9b3d1",
+        "request.json": "d5f9eac0953582318c1406024e9aba09f59bbb8dda72ea7c83956ca4c1d0db52",
+        "result.json": "61210501863a9bdc02dcffeef5446c8ca611e9427c254969ecb8a47b4f519e6b"
+      },
+      "pages": [
+        {
+          "dataset": "PRODES",
+          "receiptHash": "3ee64b17c21f889910f5db5569c19d0497b652da3079bf105cc119a4611a2a71",
+          "payloadHash": "7bf916a16689a23b5ed5d0b646f14dbc75349c9df3e692e523a2fc0d87d9a79c",
+          "bytes": 70537,
+          "retrievedAt": "2026-12-12T22:00:07.941Z"
+        },
+        {
+          "dataset": "DETER",
+          "receiptHash": "d4539f89c33572edbe946d0739b052ec86c68e8023a60bd90977c0de9c86a8d8",
+          "payloadHash": "3e8de305f030dcd3ed56d078bfe554c3fb80a783e12c70923f797b53a8076822",
+          "bytes": 65709,
+          "retrievedAt": "2026-12-12T22:00:12.445Z"
+        }
+      ],
+      "expectedTechnical": {
+        "http": 200,
+        "status": "INCONCLUSIVE",
+        "coverage": "unknown"
+      },
+      "observedForReplay": {
+        "features": 97,
+        "measured": 85,
+        "positive": 83,
+        "invalid": 12,
+        "uncertain": 44
+      }
+    },
+    {
+      "id": "R02",
+      "group": "north-1",
+      "split": "development",
+      "profile": "inpe-wfs",
+      "territoryId": "R02",
+      "origin": "verify-environmental-api.ts mt-grid",
+      "input": "docs/examples/validation-input-mt-grid.json",
+      "timestamp": "2026-12-12T22:15:39.958Z",
+      "processingVersion": "sha256:6461662e83aaa95a32d45da7690df702a88fecccb943534e4abe4128ff9eae55",
+      "git": {
+        "commit": "0ffdfe2c49d170e46d8d1d9abbb7b0b628d5a025",
+        "checkoutDirty": true
+      },
+      "capture": "inventory/R02",
+      "rationale": "Centro deslocado 1° ao norte e lado 0,01°. Verificar comportamento de uma janela pequena.",
+      "reference": "protocol-only",
+      "independentEnvironmentalReference": null,
+      "files": {
+        "failure.json": "0d340461163d16cf07cf9b259c6d4a7fdfba9e2069fcc93bafcf619be1268dd4",
+        "metadata.json": "ec01e371faaeb80dd05f9cd698e93b8093e42d519dfa237753e3427c72ac8f48",
+        "metrics.json": "39e67853e74f812a84f7cdf319f0f6b51a4f8de6b3aa4324a5bee77ea1ab683d",
+        "request.json": "8c8a6de76c923bf854034e52385e65bc281200de22ebf73c03f20a7bbba70f85"
+      },
+      "pages": [
+        {
+          "dataset": "DETER",
+          "receiptHash": "22a44abaed8e8b6388b880f12010ccc98ed902f4f77a1b900362a82d6618adb3",
+          "payloadHash": "aa56ef9be4fa6e67286bc4b57f430e42491202c7766fda89ad1a83a868800e2a",
+          "bytes": 147,
+          "retrievedAt": "2026-12-12T22:15:39.907Z"
+        },
+        {
+          "dataset": "PRODES",
+          "receiptHash": "db515b590b20cb81b8cd8c4005709e8e1a7d6ead6121d34ff6fc8ecbf3118cd5",
+          "payloadHash": "b9c92d6c2ef0df6a74a28a7d852ae4c34c934c453f6e897c340498c60b2ac44e",
+          "bytes": 147,
+          "retrievedAt": "2026-12-12T22:15:37.383Z"
+        }
+      ],
+      "expectedTechnical": {
+        "http": 503,
+        "code": "SOURCE_UNAVAILABLE",
+        "status": null,
+        "reason": "empty-null-crs"
+      }
+    },
+    {
+      "id": "R03",
+      "group": "north-2",
+      "split": "development",
+      "profile": "inpe-wfs",
+      "territoryId": "R03",
+      "origin": "verify-environmental-api.ts mt-north",
+      "input": "docs/examples/validation-input-mt-north.json",
+      "timestamp": "2026-12-12T22:16:24.491Z",
+      "processingVersion": "sha256:6461662e83aaa95a32d45da7690df702a88fecccb943534e4abe4128ff9eae55",
+      "git": {
+        "commit": "0ffdfe2c49d170e46d8d1d9abbb7b0b628d5a025",
+        "checkoutDirty": true
+      },
+      "capture": "inventory/R03",
+      "rationale": "Extensão exploratória após R02. Centro 2° ao norte de Sinop e lado 0,1°. Não substitui a falha.",
+      "reference": "replay-only",
+      "independentEnvironmentalReference": null,
+      "files": {
+        "metadata.json": "238f0227c1e92948182579dfab65285a09d3c18dc61af97be29a580c9b924d2a",
+        "metrics.json": "30fd7646de1b2ff0247f8c03d5f97d4a156866baf789e6ac1e43ad1ea371a8c5",
+        "request.json": "07df6209c320b8eaa8a41457f382a4b5958e07982406a43a4eec0d5714699913",
+        "result.json": "4f8329c1bb22bf5df56f3929a70cde98f1e669cf6848a29fc7c7b855e1b75d85"
+      },
+      "pages": [
+        {
+          "dataset": "DETER",
+          "receiptHash": "5cca2524c53b83aadb446401e7f6d4ddfdd4a1e3d30a402cd12858a46bca54ea",
+          "payloadHash": "54caad7d972a9e1520506408fae618a40ca1f12faadacb0345686c30ec0692fb",
+          "bytes": 35690,
+          "retrievedAt": "2026-12-12T22:16:23.776Z"
+        },
+        {
+          "dataset": "PRODES",
+          "receiptHash": "90ae77aae97b33d8621e41f1a6b8144c3993dd90b8daa238be3ad78197c886ed",
+          "payloadHash": "e41d7c6ac0e3471080af1269738f110f1f8001760d6e37203424f0282a49804d",
+          "bytes": 155857,
+          "retrievedAt": "2026-12-12T22:16:19.572Z"
+        }
+      ],
+      "expectedTechnical": {
+        "http": 200,
+        "status": "INCONCLUSIVE",
+        "coverage": "unknown"
+      },
+      "observedForReplay": {
+        "features": 138,
+        "measured": 113,
+        "positive": 112,
+        "invalid": 25,
+        "uncertain": 19
+      }
+    }
+  ],
+  "evaluation": [],
+  "independentlyLabelled": []
+}

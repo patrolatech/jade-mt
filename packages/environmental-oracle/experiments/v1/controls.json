@@ -1,0 +1,147 @@
+{
+  "input": "docs/examples/validation-input-sinop.json",
+  "profile": "synthetic-v1",
+  "split": "development",
+  "reference": "constructed",
+  "independentEnvironmentalReference": null,
+  "cases": [
+    {
+      "id": "C01",
+      "coverage": "sufficient",
+      "http": 200,
+      "proposal": "PASS",
+      "areas": ["zero"],
+      "issues": [],
+      "rationale": "As projeções em longitude são disjuntas, mesmo havendo ocorrência posterior.",
+      "page": "controls/C01.json",
+      "payloadHash": "d94e9c589db94781bb530bad84d67e3a44c728a9868db83a068018fe61a3ed0f"
+    },
+    {
+      "id": "C02",
+      "coverage": "sufficient",
+      "http": 200,
+      "proposal": "PASS",
+      "areas": ["full"],
+      "issues": [],
+      "rationale": "Polígonos idênticos. A ocorrência declarada precede o corte.",
+      "page": "controls/C02.json",
+      "payloadHash": "78c4dd3027366789b53844ecdeadb2f8ea873f61a42d457305fa7a462746dde6"
+    },
+    {
+      "id": "C03",
+      "coverage": "sufficient",
+      "http": 200,
+      "proposal": "FAIL",
+      "areas": ["full"],
+      "issues": [],
+      "rationale": "Polígonos idênticos. Ocorrência declarada no dia seguinte ao corte.",
+      "page": "controls/C03.json",
+      "payloadHash": "66d69a3b4f57afeb246214b4a26e28658650c0de56b8472b2479002027bb0ca4"
+    },
+    {
+      "id": "C04",
+      "coverage": "sufficient",
+      "http": 200,
+      "proposal": "INCONCLUSIVE",
+      "areas": ["full"],
+      "issues": ["UNCERTAIN_EVENT_DATE"],
+      "rationale": "Imagem posterior sem limite inferior para a ocorrência.",
+      "page": "controls/C04.json",
+      "payloadHash": "052d8f670658db87b0d02e78ac41bbff15a51f5c22f34899b84bf39da09d23e8"
+    },
+    {
+      "id": "C05",
+      "coverage": "insufficient",
+      "http": 200,
+      "proposal": "INCONCLUSIVE",
+      "areas": [],
+      "issues": ["INSUFFICIENT_COVERAGE"],
+      "rationale": "Nenhum evento no retorno com lacuna de observação declarada.",
+      "page": "controls/C05.json",
+      "payloadHash": "77827c32e52f7f534e2a324dc1f0cce25fbc9f8c723c70d453a70c6de5530237"
+    },
+    {
+      "id": "C06",
+      "coverage": "sufficient",
+      "http": 200,
+      "proposal": "INCONCLUSIVE",
+      "areas": ["missing"],
+      "issues": ["INVALID_EVENT_GEOMETRY"],
+      "rationale": "Diagonais cruzadas tornam o anel inválido. A área deve ficar ausente.",
+      "page": "controls/C06.json",
+      "payloadHash": "05eb2ba54cb102a857aebf33eed2a23adfe6acd47f9b16e94e502619dd18ddb7"
+    },
+    {
+      "id": "C07",
+      "coverage": "sufficient",
+      "http": 200,
+      "proposal": "PASS",
+      "areas": ["zero"],
+      "issues": [],
+      "rationale": "Apenas uma aresta comum. Não há interior comum em duas dimensões.",
+      "page": "controls/C07.json",
+      "payloadHash": "977296bfb56427146ffd7f06aa15dbb6e4a6d921b28ce767f566c8567d9533a1"
+    },
+    {
+      "id": "C08",
+      "coverage": null,
+      "http": 503,
+      "proposal": null,
+      "areas": [],
+      "issues": [],
+      "rationale": "A página vazia válida de PRODES não supre o 503 de DETER. Sem parecer.",
+      "page": "controls/C08.json",
+      "payloadHash": "77b858eac835f582d00fbdfefa33b277ffb6943996e6c6ffb517a510b6e4208e",
+      "failure": {
+        "dataset": "DETER",
+        "http": 503,
+        "code": "SOURCE_UNAVAILABLE",
+        "archivedPage": "PRODES"
+      }
+    },
+    {
+      "id": "C09",
+      "coverage": "sufficient",
+      "http": 200,
+      "proposal": "FAIL",
+      "areas": ["full", "full"],
+      "issues": [],
+      "rationale": "Recortes coincidentes com datas certas em lados opostos. Duas medidas de 100% sem soma e uma ocorrência posterior.",
+      "page": "controls/C09.json",
+      "payloadHash": "c86e48cd55c70931b48d216bc405ecf89bff63c141ab94a364dd8badeb5615e2"
+    },
+    {
+      "id": "C10",
+      "coverage": "sufficient",
+      "http": 200,
+      "proposal": "PASS",
+      "areas": ["full"],
+      "issues": [],
+      "rationale": "A ocorrência no corte está no período anterior pela hipótese inclusiva UTC.",
+      "page": "controls/C10.json",
+      "payloadHash": "33f8f9e7bfe623813b80f470b71ffde8de9760616b1731716dedd1fcf8a1d2d1"
+    },
+    {
+      "id": "C11",
+      "coverage": "sufficient",
+      "http": 200,
+      "proposal": "INCONCLUSIVE",
+      "areas": ["full", "full"],
+      "issues": ["UNCERTAIN_EVENT_DATE"],
+      "rationale": "Um rótulo anual de reporte não data a ocorrência. A incerteza prevalece sobre o sinal posterior.",
+      "page": "controls/C11.json",
+      "payloadHash": "97752f9f34e9a27995d8fe6d8c15ea7e758ea4061c8cba73e064f7ee62521df7"
+    },
+    {
+      "id": "C12",
+      "coverage": "unknown",
+      "http": 200,
+      "proposal": "INCONCLUSIVE",
+      "areas": ["full"],
+      "issues": ["INSUFFICIENT_COVERAGE", "UNCERTAIN_EVENT_DATE"],
+      "rationale": "Sem data nem comprovação de cobertura. As duas limitações devem permanecer visíveis.",
+      "page": "controls/C12.json",
+      "payloadHash": "032d4b8fe86dd93241cf5f4067159d419af14608d51920c9c39e15885d69a2e7"
+    }
+  ]
+}
