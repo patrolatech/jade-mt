@@ -145,6 +145,20 @@ it.each([
   });
 });
 
+it('distinguishes a narrow sliver from a gap without snapping the coordinates', async () => {
+  const offset = 0.0000001;
+  const nearEdge = (x: number) =>
+    repository.analyzeIntersection({
+      property,
+      event: rectangle(x, -12, -55.2, -11.8),
+    });
+  const sliver = await nearEdge(-55.4 - offset);
+  expect(sliver.intersectionAreaM2).toBeGreaterThan(0);
+  expect(sliver.intersectionAreaM2).toBeLessThan(1000);
+  expect(sliver.intersectionExists).toBe(true);
+  expect((await nearEdge(-55.4 + offset)).intersectionAreaM2).toBe(0);
+});
+
 it('rejects collinear zero-area polygons and leaves the original geometry unchanged', async () => {
   const zero: Geometry = {
     type: 'Polygon',
@@ -164,7 +178,23 @@ it('rejects collinear zero-area polygons and leaves the original geometry unchan
   expect(JSON.stringify(zero)).toBe(original);
 });
 
-it('measures a half overlap against an independent projected reference', async () => {
+it('measures exactly one of two congruent components by rotational symmetry', async () => {
+  // Rotating about the polar axis preserves area on the ellipsoid.
+  const ring = (west: number) => [
+    [west, -12],
+    [west + 0.125, -12],
+    [west + 0.125, -11.875],
+    [west, -11.875],
+    [west, -12],
+  ];
+  const analysis = await repository.analyzeIntersection({
+    property: { type: 'MultiPolygon', coordinates: [[ring(-56)], [ring(-55)]] },
+    event: { type: 'Polygon', coordinates: [ring(-56)] },
+  });
+  expect(analysis.intersectionPercentage).toBeCloseTo(50, 8);
+});
+
+it('compares a half overlap with a projected reference', async () => {
   const analysis = await repository.analyzeIntersection({
     property,
     event: rectangle(-55.5, -12, -55.3, -11.8),

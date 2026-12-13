@@ -40,22 +40,34 @@ async function writeOnce(
   }
 }
 
+function pageReceipt(page: SourcePageEvidence) {
+  return {
+    requestUrl: page.requestUrl,
+    method: page.method,
+    ...(page.requestBody !== undefined
+      ? { requestBody: page.requestBody }
+      : {}),
+    retrievedAt: page.retrievedAt,
+    payloadHash: page.payloadHash,
+  };
+}
+
 export function archiveSourcePage(directory = defaultEvidenceDirectory) {
-  return async ({
-    body,
-    bodyBytes,
-    ...receipt
-  }: SourcePageEvidence): Promise<void> => {
-    const bytes = bodyBytes ?? Buffer.from(body, 'utf8');
+  return async (page: SourcePageEvidence): Promise<void> => {
+    const { bodyBytes } = page;
+    const receipt = pageReceipt(page);
+    if (!(bodyBytes instanceof Uint8Array))
+      throw new Error('Original source bytes required for archival');
     if (
       !/^[a-f0-9]{64}$/.test(receipt.payloadHash) ||
-      createHash('sha256').update(bytes).digest('hex') !== receipt.payloadHash
+      createHash('sha256').update(bodyBytes).digest('hex') !==
+        receipt.payloadHash
     )
       throw new Error('Source payload hash mismatch');
     await mkdir(directory, { recursive: true });
     const receiptBody = JSON.stringify(receipt, null, 2);
     const receiptHash = createHash('sha256').update(receiptBody).digest('hex');
-    await writeOnce(directory, `${receipt.payloadHash}.json`, bytes);
+    await writeOnce(directory, `${receipt.payloadHash}.json`, bodyBytes);
     await writeOnce(
       directory,
       `${receiptHash}.receipt.json`,
@@ -66,15 +78,7 @@ export function archiveSourcePage(directory = defaultEvidenceDirectory) {
 
 export function describeSourcePage(directory = defaultEvidenceDirectory) {
   return async (page: SourcePageEvidence): Promise<ArchivedSourcePage> => {
-    const receipt = {
-      requestUrl: page.requestUrl,
-      method: page.method,
-      ...(page.requestBody !== undefined
-        ? { requestBody: page.requestBody }
-        : {}),
-      retrievedAt: page.retrievedAt,
-      payloadHash: page.payloadHash,
-    };
+    const receipt = pageReceipt(page);
     if (!/^[a-f0-9]{64}$/.test(receipt.payloadHash))
       throw new Error('Invalid source payload hash');
     const storageKey = `${receipt.payloadHash}.json`;

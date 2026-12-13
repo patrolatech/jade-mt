@@ -244,6 +244,38 @@ describe('orchestration boundaries', () => {
 });
 
 describe('Executable proposal A–D with synthetic complete coverage; not scientific approval', () => {
+  it.each(['unknown', 'insufficient'] as const)(
+    'D1 — a second source with %s coverage blocks a conclusive result',
+    async (status) => {
+      const source: EnvironmentalSource = {
+        fetchEvents: async () => ({
+          events: [event(overlap)],
+          sources: [
+            { ...sources[0]!, matchedEvents: 1 },
+            {
+              ...sources[0]!,
+              dataset: 'other',
+              coverage: { status, reason: 'Synthetic gap' },
+            },
+          ],
+        }),
+      };
+      const result = await validateEnvironmentalOrigin(
+        input,
+        {
+          decisionRule: evaluateDecisionProposal,
+          source,
+          geometryRepository: repositoryFor(true),
+        },
+        validationId,
+      );
+      expect(result.status).toBe('INCONCLUSIVE');
+      expect(result.issues).toContainEqual(
+        expect.objectContaining({ code: 'INSUFFICIENT_COVERAGE' }),
+      );
+    },
+  );
+
   it('A — no intersection → PASS', async () => {
     const result = await validateEnvironmentalOrigin(
       input,

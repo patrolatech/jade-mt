@@ -311,9 +311,9 @@ export class PostgisValidationRepository implements ValidationRepository {
         const version = await client.query<IdRow>(
           `INSERT INTO observation_versions(observation_id, version, source_id, ingestion_run_id,
             ingestion_page_id, record_locator, normalizer_version, geom, geometry_issue,
-            temporal_basis, temporal_precision, temporal_label, period_start, period_end)
+            temporal_basis, temporal_precision, temporal_label, period_start, period_end, attributes)
            SELECT $1, COALESCE(MAX(version), 0) + 1, $2, $3, $4, $5, $6,
-            ST_GeomFromGeoJSON($7), $8, $9, $10, $11, $12::date, $13::date
+            ST_GeomFromGeoJSON($7), $8, $9, $10, $11, $12::date, $13::date, $14::jsonb
            FROM observation_versions WHERE observation_id = $1 RETURNING id`,
           [
             observation.rows[0]!.id,
@@ -325,6 +325,7 @@ export class PostgisValidationRepository implements ValidationRepository {
             issue ? null : JSON.stringify(event.geometry),
             issue?.message ?? null,
             ...temporalFields(event),
+            JSON.stringify(event.sourceAttributes ?? {}),
           ],
         );
         await client.query(

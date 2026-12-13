@@ -74,7 +74,10 @@ export class PostgisGeometryRepository implements GeometryRepository {
       await this.validateGeometry(client, input.property, 'property');
       await this.validateGeometry(client, input.event, 'event');
 
-      const intersectionResult = await client.query(
+      const intersectionResult = await client.query<{
+        area_m2: number | null;
+        property_area_m2: number | null;
+      }>(
         `
         WITH property_geom AS (
           SELECT ST_SetSRID(ST_GeomFromGeoJSON($1), 4326) AS geom
@@ -91,11 +94,13 @@ export class PostgisGeometryRepository implements GeometryRepository {
       );
 
       const row = intersectionResult.rows[0];
-      const areaM2 = Number(row.area_m2);
-      const propertyAreaM2 = Number(row.property_area_m2);
+      const areaM2 = row?.area_m2;
+      const propertyAreaM2 = row?.property_area_m2;
       if (
+        areaM2 == null ||
         !Number.isFinite(areaM2) ||
         areaM2 < 0 ||
+        propertyAreaM2 == null ||
         !Number.isFinite(propertyAreaM2) ||
         propertyAreaM2 <= 0
       ) {

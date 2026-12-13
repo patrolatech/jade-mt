@@ -53,11 +53,36 @@ export const GeometryAnalysisSchema = Type.Object(
 );
 export type GeometryAnalysis = Static<typeof GeometryAnalysisSchema>;
 
+// Source labels and context only. No equivalence with a reviewed JADE category.
+const nullableText = Type.Union([Type.String(), Type.Null()]);
+const SourceAttributesSchema = Type.Object(
+  {
+    className: nullableText,
+    satellite: nullableText,
+    sensor: nullableText,
+    pathRow: nullableText,
+    mainClass: Type.Optional(nullableText),
+    subClass: Type.Optional(nullableText),
+    reportingYear: Type.Optional(
+      Type.Union([Type.Integer({ minimum: 1, maximum: 9999 }), Type.Null()]),
+    ),
+    defCloud: Type.Optional(Type.Union([Type.Number(), Type.Null()])),
+    source: Type.Optional(nullableText),
+    uuid: Type.Optional(nullableText),
+    publishYear: Type.Optional(nullableText),
+    publishMonth: Type.Optional(nullableText),
+    pubDate: Type.Optional(nullableText),
+    updateAt: Type.Optional(nullableText),
+  },
+  { additionalProperties: false },
+);
+
 export const EnvironmentalEventSchema = Type.Object(
   {
     id: Type.String({ minLength: 1 }),
     provider: Type.String({ minLength: 1 }),
     dataset: Type.String({ minLength: 1 }),
+    sourceAttributes: Type.Optional(SourceAttributesSchema),
     geometry: Type.Ref(GeometrySchema),
     observedAt: Type.Union([Type.String(), Type.Null()]),
     temporalPrecision: Type.Union([

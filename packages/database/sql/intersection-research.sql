@@ -27,3 +27,17 @@ SELECT ST_IsValid(geom) AS original_valid, ST_IsValidReason(geom) AS reason,
   GeometryType(ST_MakeValid(geom)) AS repaired_type,
   ST_AsGeoJSON(ST_MakeValid(geom)) AS repaired_geojson
 FROM sample;
+
+-- Sensitivity only. Keep the original coordinates and vary the event's west edge.
+WITH offsets(delta_deg) AS (
+  VALUES (-0.0000001), (0.0), (0.0000001)
+), pairs AS (
+  SELECT delta_deg, ST_MakeEnvelope(-55.6, -12, -55.4, -11.8, 4326) AS p,
+    ST_MakeEnvelope(-55.4 + delta_deg, -12, -55.2, -11.8, 4326) AS e
+  FROM offsets
+)
+SELECT delta_deg::float8,
+  ST_Area(ST_Intersection(p, e)::geography) AS current_m2,
+  ST_Area(ST_Intersection(p::geography, e::geography)) AS geography_clip_m2,
+  ST_Area(ST_Intersection(p, ST_SnapToGrid(e, 0.000001))::geography) AS snapped_event_m2
+FROM pairs ORDER BY delta_deg;

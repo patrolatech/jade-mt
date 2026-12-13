@@ -38,10 +38,16 @@ const output = resolve(
       `api-sinop-${new Date().toISOString().replaceAll(':', '-')}`,
     ),
 );
-const payload: ValidationInput = await readFile(
-  join(root, 'docs/examples/validation-input-sinop.json'),
-  'utf8',
-).then((text) => JSON.parse(text) as ValidationInput);
+// Only versioned public examples may be sent to the live WFS by this script.
+const example = process.argv[3] ?? 'sinop';
+assert.ok(
+  ['sinop', 'mt-grid', 'mt-north'].includes(example),
+  'Expected sinop, mt-grid or mt-north',
+);
+const inputFile = `docs/examples/validation-input-${example}.json`;
+const payload: ValidationInput = JSON.parse(
+  await readFile(join(root, inputFile), 'utf8'),
+);
 const databaseUrl =
   process.env.DATABASE_URL ?? 'postgresql://jade:jade_dev@127.0.0.1:5432/jade';
 const metrics = createMetrics();
@@ -169,7 +175,7 @@ try {
           })),
         }
       : {}),
-    input: { file: 'docs/examples/validation-input-sinop.json' },
+    input: { file: inputFile },
   });
   await saveRunArtifacts(output, {
     metrics,

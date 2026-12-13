@@ -10,20 +10,29 @@ import { readConfig } from './config.js';
 it('archives exact bytes and receipts without overwriting an earlier capture', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'jade-evidence-test-'));
   try {
-    const body = '{ "type": "FeatureCollection", "features": [] }\n';
-    const payloadHash = createHash('sha256').update(body).digest('hex');
+    const bodyBytes = Buffer.from(
+      '{ "type": "FeatureCollection", "features": [] }\n',
+    );
+    const payloadHash = createHash('sha256').update(bodyBytes).digest('hex');
     const page = {
-      body,
+      bodyBytes,
+      body: new TextDecoder().decode(bodyBytes),
       payloadHash,
       method: 'GET' as const,
       requestUrl: 'https://example.invalid/wfs?count=1',
       retrievedAt: '2026-09-18T00:00:00.000Z',
     };
     const archive = archiveSourcePage(directory);
+    // A legacy caller could pass matching UTF-8 text without the source bytes.
+    // @ts-expect-error Exercise this boundary even for untyped clients.
+    await expect(archive({ ...page, bodyBytes: undefined })).rejects.toThrow(
+      'Original source bytes required',
+    );
+    expect(await readdir(directory)).toEqual([]);
     await archive(page);
     await archive(page);
-    expect(await readFile(join(directory, `${payloadHash}.json`), 'utf8')).toBe(
-      body,
+    expect(await readFile(join(directory, `${payloadHash}.json`))).toEqual(
+      bodyBytes,
     );
     const files = await readdir(directory);
     expect(files).toHaveLength(2);
@@ -49,10 +58,13 @@ it('archives exact bytes and receipts without overwriting an earlier capture', a
 it('publishes concurrent copies atomically and refuses corrupted archives or false hashes', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'jade-evidence-test-'));
   try {
-    const body = JSON.stringify({ padding: 'x'.repeat(300_000) });
-    const payloadHash = createHash('sha256').update(body).digest('hex');
+    const bodyBytes = Buffer.from(
+      JSON.stringify({ padding: 'x'.repeat(300_000) }),
+    );
+    const payloadHash = createHash('sha256').update(bodyBytes).digest('hex');
     const page = {
-      body,
+      bodyBytes,
+      body: new TextDecoder().decode(bodyBytes),
       payloadHash,
       method: 'GET' as const,
       requestUrl: 'https://example.invalid/wfs',
@@ -63,12 +75,12 @@ it('publishes concurrent copies atomically and refuses corrupted archives or fal
     expect(await describeSourcePage(directory)(page)).toMatchObject({
       payloadHash,
       storageKey: `${payloadHash}.json`,
-      byteLength: Buffer.byteLength(body),
+      byteLength: bodyBytes.byteLength,
     });
     expect(await readdir(directory)).toHaveLength(2);
-    await expect(archive({ ...page, body: 'changed' })).rejects.toThrow(
-      'hash mismatch',
-    );
+    await expect(
+      archive({ ...page, bodyBytes: Buffer.from('changed') }),
+    ).rejects.toThrow('hash mismatch');
     await writeFile(join(directory, `${payloadHash}.json`), 'corrupt');
     await expect(archive(page)).rejects.toThrow('content hash');
     await expect(describeSourcePage(directory)(page)).rejects.toThrow(
@@ -117,7 +129,7 @@ it('archives and replays ordered page bytes including a BOM without upstream acc
                 type: 'Feature',
                 id: `event.${id}`,
                 geometry,
-                properties: { view_date: '2021-01-02', label: 'ação' },
+                properties: { view_date: '2021-01-02', classname: 'ação' },
               },
             ],
             numberMatched: 2,
@@ -147,15 +159,12 @@ it('archives and replays ordered page bytes including a BOM without upstream acc
       expect(receipt.payloadHash).toBe(
         createHash('sha256').update(bytes).digest('hex'),
       );
-      expect(receipt.payloadHash).not.toBe(
-        createHash('sha256')
-          .update(new TextDecoder().decode(bytes))
-          .digest('hex'),
-      );
+      expect(bytes.subarray(0, 3)).toEqual(Buffer.from([0xef, 0xbb, 0xbf]));
+      expect(captured.events[i]!.sourceAttributes?.className).toBe('ação');
       expect(captured.events[i]!.provenance).toMatchObject({
         payloadHash: receipt.payloadHash,
         recordLocator: '/features/0',
-        normalizerVersion: 'terrabrasilis-wfs/0.3',
+        normalizerVersion: 'terrabrasilis-wfs/0.4',
       });
     }
     const replayed = await new TerraBrasilisSource({

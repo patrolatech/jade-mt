@@ -290,6 +290,114 @@ it.each([
   },
 );
 
+it('keeps PRODES class, reporting cycle, scene and revision distinct on the same page', async () => {
+  const properties = {
+    main_class: 'desmatamento',
+    class_name: 'd2020',
+    sub_class: 'synthetic',
+    image_date: '2020-08-12',
+    year: 2020,
+    def_cloud: 2018,
+    source: 'cerrado',
+    uuid: 'synthetic-uuid',
+    sensor: 'synthetic-sensor',
+    satellite: 'synthetic-satellite',
+    path_row: 'tile',
+    publish_year: '2020-01-01',
+    pub_date: '20241231',
+    update_at: '2024-10-01',
+    classname: 'wrong dataset',
+    unrelated: 'discard',
+  };
+  const { events, sources } = await new TerraBrasilisSource({
+    datasets: ['PRODES'],
+    fetch: async () =>
+      response(
+        page([
+          {
+            ...feature(1),
+            id: 'yearly_deforestation.1',
+            properties: { year: 2020 },
+          },
+          { ...feature(2), id: 'yearly_deforestation.2', properties },
+        ]),
+      ),
+  }).fetchEvents(input);
+  expect(events[0]?.sourceAttributes?.className).toBeNull();
+  expect(events[1]).toMatchObject({
+    observedAt: '2020-08-12',
+    temporalBasis: 'observation',
+    temporalPrecision: 'day',
+    provenance: {
+      layer: 'prodes-legal-amz:yearly_deforestation',
+      payloadHash: sources[0]!.pages[0]!.payloadHash,
+      recordLocator: '/features/1',
+      normalizerVersion: sources[0]!.adapter!.version,
+    },
+  });
+  expect(events[1]!.sourceAttributes).toEqual({
+    mainClass: 'desmatamento',
+    className: 'd2020',
+    subClass: 'synthetic',
+    reportingYear: 2020,
+    defCloud: 2018,
+    source: 'cerrado',
+    uuid: 'synthetic-uuid',
+    sensor: 'synthetic-sensor',
+    satellite: 'synthetic-satellite',
+    pathRow: 'tile',
+    publishYear: '2020-01-01',
+    pubDate: '20241231',
+    updateAt: '2024-10-01',
+  });
+});
+
+it.each(['DESMATAMENTO_VEG', 'CS_GEOMETRICO', ' FUTURE_class ', null])(
+  'preserves DETER classname %s verbatim even without a view date',
+  async (classname) => {
+    const properties = {
+      classname,
+      view_date: null,
+      publish_month: '2021-01-01',
+      year: 2021,
+      class_name: 'd2021',
+      image_date: '2021-01-02',
+    };
+    const { events } = await new TerraBrasilisSource({
+      datasets: ['DETER'],
+      fetch: async () => response(page([{ ...feature(1), properties }])),
+    }).fetchEvents(input);
+    expect(events[0]).toMatchObject({
+      observedAt: null,
+      temporalBasis: 'unknown',
+      temporalPrecision: 'unknown',
+      provenance: { layer: 'deter-amz:deter_amz' },
+    });
+    expect(events[0]!.sourceAttributes).toEqual({
+      className: classname,
+      publishMonth: '2021-01-01',
+      satellite: null,
+      sensor: null,
+      pathRow: null,
+    });
+  },
+);
+
+it.each([
+  ['PRODES', { class_name: 7 }],
+  ['PRODES', { year: '2021', image_date: '2021-06-01' }],
+  ['DETER', { classname: ['DEGRADACAO'] }],
+] as const)(
+  'rejects malformed %s attributes as a protocol failure',
+  async (dataset, properties) => {
+    const result = new TerraBrasilisSource({
+      datasets: [dataset],
+      fetch: async () => response(page([{ ...feature(1), properties }])),
+    }).fetchEvents(input);
+    await expect(result).rejects.toThrow(EnvironmentalSourceUnavailableError);
+  },
+);
+
 it('preserves PRODES reporting years instead of inventing observation days', async () => {
   const fetch = vi
     .fn<typeof globalThis.fetch>()
@@ -305,6 +413,7 @@ it('preserves PRODES reporting years instead of inventing observation days', asy
   expect(result.events[0]).toMatchObject({
     dataset: 'PRODES',
     observedAt: '2021',
+    sourceAttributes: { reportingYear: 2021 },
     temporalPrecision: 'year',
     temporalBasis: 'prodes-year',
   });

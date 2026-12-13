@@ -27,7 +27,59 @@ export const PROCESSING_CRS = 'EPSG:4326';
 const PAGE_SIZE = 100;
 const MAX_EVENTS = 10_000;
 export type TerraBrasilisDataset = 'PRODES' | 'DETER';
-const ADAPTER_VERSION = 'terrabrasilis-wfs/0.3';
+const ADAPTER_VERSION = 'terrabrasilis-wfs/0.4';
+
+function sourceAttributes(
+  dataset: TerraBrasilisDataset,
+  props: Record<string, unknown>,
+): NonNullable<EnvironmentalEvent['sourceAttributes']> {
+  function text(key: string) {
+    const value = props[key];
+    if (value == null) return null;
+    if (typeof value !== 'string') throw new Error(`Invalid WFS ${key}`);
+    return value;
+  }
+  const common = {
+    satellite: text('satellite'),
+    sensor: text('sensor'),
+    pathRow: text('path_row'),
+  };
+  if (dataset === 'DETER')
+    return {
+      ...common,
+      className: text('classname'),
+      publishMonth: text('publish_month'),
+    };
+
+  const year = props.year ?? null;
+  if (
+    year !== null &&
+    (typeof year !== 'number' ||
+      !Number.isInteger(year) ||
+      year < 1 ||
+      year > 9999)
+  )
+    throw new Error('Invalid PRODES reporting year');
+  const defCloud = props.def_cloud ?? null;
+  if (
+    defCloud !== null &&
+    (typeof defCloud !== 'number' || !Number.isFinite(defCloud))
+  )
+    throw new Error('Invalid PRODES def_cloud');
+  return {
+    ...common,
+    className: text('class_name'),
+    mainClass: text('main_class'),
+    subClass: text('sub_class'),
+    reportingYear: year,
+    defCloud,
+    source: text('source'),
+    uuid: text('uuid'),
+    publishYear: text('publish_year'),
+    pubDate: text('pub_date'),
+    updateAt: text('update_at'),
+  };
+}
 
 function polygonWkt(geometry: Geometry): string {
   if (!isPolygonGeometry(geometry)) {
@@ -165,13 +217,14 @@ export class TerraBrasilisSource implements EnvironmentalSource {
       );
       if (!response.ok) throw new Error(`WFS HTTP ${response.status}`);
       const bodyBytes = new Uint8Array(await response.arrayBuffer());
+      const payloadHash = createHash('sha256').update(bodyBytes).digest('hex');
       const body = new TextDecoder().decode(bodyBytes);
       return {
         requestUrl,
         method,
         ...(requestBody ? { requestBody } : {}),
         retrievedAt: new Date().toISOString(),
-        payloadHash: createHash('sha256').update(bodyBytes).digest('hex'),
+        payloadHash,
         body,
         bodyBytes,
       };
@@ -283,6 +336,7 @@ export class TerraBrasilisSource implements EnvironmentalSource {
     return features.map((f: unknown, index) => {
       const feat = record(f);
       const props = record(feat.properties);
+      const attributes = sourceAttributes(source, props);
       const id = feat.id;
       let observedAt =
         props[source === 'DETER' ? 'view_date' : 'image_date'] ?? null;
@@ -297,15 +351,8 @@ export class TerraBrasilisSource implements EnvironmentalSource {
           !isValid(parseISO(observedAt, { in: utc })))
       )
         throw new Error('Invalid WFS observation date');
-      if (source === 'PRODES' && observedAt === null && props.year != null) {
-        if (
-          typeof props.year !== 'number' ||
-          !Number.isInteger(props.year) ||
-          props.year < 1 ||
-          props.year > 9999
-        )
-          throw new Error('Invalid PRODES reporting year');
-        observedAt = String(props.year).padStart(4, '0');
+      if (observedAt === null && attributes.reportingYear != null) {
+        observedAt = String(attributes.reportingYear).padStart(4, '0');
         temporalPrecision = 'year';
         temporalBasis = 'prodes-year';
       }
@@ -323,6 +370,7 @@ export class TerraBrasilisSource implements EnvironmentalSource {
         id,
         provider: 'INPE / TerraBrasilis',
         dataset: source,
+        sourceAttributes: attributes,
         geometry: feat.geometry,
         observedAt: observedAt as string | null,
         temporalPrecision,

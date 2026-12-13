@@ -7,8 +7,8 @@ export interface SourcePageEvidence {
   retrievedAt: string;
   payloadHash: string;
   body: string;
-  // Exact Fetch response bytes; legacy/custom sources may supply UTF-8 text only.
-  bodyBytes?: Uint8Array;
+  // Preserve the original response even when UTF-8 decoding loses information.
+  bodyBytes: Uint8Array;
 }
 
 export interface EnvironmentalSourceResult {

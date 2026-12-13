@@ -1,8 +1,48 @@
 # Environmental Sources v0.1
 
-Research against the public service on **2026-09-18**. Provider:
+Initial research against the public service on **2026-09-18**. Provider:
 **INPE / TerraBrasilis**. The endpoints, names, and attributes below were verified
 through GetCapabilities, DescribeFeatureType, and GetFeature.
+
+**Rechecked 2026-12-12.** The [INPE evidence and review matrix](inpe-jade-env-2026-12-12.md)
+link both WFS 2.0.0 profiles to the CSW records advertised by the layers.
+The 16 requests reproduced the counts below. The December PRODES XSD also
+lists `update_at` (nullable `xsd:date`). The catalog records a revision
+field and a temporal extent ending on 2025-07-31. The annual rate calendar
+cannot be used as an occurrence interval for individual polygons.
+
+## Normalized source labels and lineage
+
+Starting with `terrabrasilis-wfs/0.4` the [adapter](../../packages/environmental-oracle/src/sources/terrabrasilis.source.ts)
+supplies optional [EnvironmentalEvent.sourceAttributes](../../packages/schemas/src/index.ts).
+It copies only selected fields, keeping unknown strings and case as received.
+Missing or null selected values become null. Fields specific to the other
+dataset are omitted. The archived page preserves the absent/null distinction.
+
+| Input                                          | Normalized fields                             |
+| ---------------------------------------------- | --------------------------------------------- |
+| Both `satellite`, `sensor`, `path_row`         | `satellite`, `sensor`, `pathRow`              |
+| DETER `classname`, `publish_month`             | `className`, `publishMonth`                   |
+| PRODES `main_class`, `class_name`, `sub_class` | `mainClass`, `className`, `subClass`          |
+| PRODES `year`, `def_cloud`, `source`, `uuid`   | `reportingYear`, `defCloud`, `source`, `uuid` |
+| PRODES `publish_year`, `pub_date`, `update_at` | `publishYear`, `pubDate`, `updateAt`          |
+
+`view_date` or `image_date` still feeds `observedAt` with observation
+semantics. Only a missing PRODES image day permits the reporting-year fallback.
+Administrative dates are retained as text, never used for comparison.
+Unexpected field types or an invalid supplied reporting year are protocol
+failures, including when an image day is present. A novel class string is
+retained without assigning a JADE category.
+
+The [repository](../../packages/database/src/postgis-validation-repository.ts)
+writes this object to the existing `observation_versions.attributes` JSONB
+column, even for invalid event geometry. Events without the optional object
+use `{}`. No historical rows or migrations change. `kind_code` remains
+`unknown`. Each revision links the provider, dataset, layer, feature ID,
+page hash, `/features/N` and normalizer version. `ValidationResult`,
+the manifest and HTTP request schemas are unchanged. New captures expose the
+new adapter version in `sources`. The replay checks the outcome, analyses,
+issues and bytes. It does not compare normalized attributes or database rows.
 
 ## Technical profiles
 
@@ -61,7 +101,7 @@ filter and is not an output attribute in this schema.
 manifest to a timestamped directory under `.data/research/`. Supply an explicit
 directory as the first argument to choose another location. The manifest includes
 method, full URL, POST body, UTC retrieval time, HTTP status, filename,
-and SHA-256 of the received UTF-8 bytes. Do not format responses: their hashes
+and SHA-256 of the original response bytes. Do not format responses: their hashes
 must remain valid. Captures are local output, excluded from version control and
 automatic formatting under `.data/`.
 

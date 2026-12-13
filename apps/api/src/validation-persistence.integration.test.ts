@@ -55,7 +55,7 @@ const features = [
     type: 'Feature',
     id: 'yearly_deforestation.1',
     geometry: polygon,
-    properties: { year: 2024 },
+    properties: { year: 2024, class_name: 'd2024', def_cloud: 0 },
   },
   {
     type: 'Feature',
@@ -72,7 +72,14 @@ const features = [
         ],
       ],
     },
-    properties: { image_date: '2024-01-15' },
+    properties: {
+      image_date: '2024-01-15',
+      year: 2024,
+      main_class: 'desmatamento',
+      class_name: 'd2024',
+      sub_class: 'synthetic',
+      update_at: '2025-02-12',
+    },
   },
 ];
 function page(items: unknown[], total = items.length) {
@@ -133,14 +140,14 @@ afterAll(async () => {
   await admin.end();
   if (directory) await rm(directory, { recursive: true, force: true });
 });
-async function application() {
+async function application(datasets: ('PRODES' | 'DETER')[] = ['PRODES']) {
   const app = await buildApp({
     config: {
       databaseUrl: testUrl.href,
       host: '127.0.0.1',
       port: 3000,
       logLevel: 'silent',
-      datasets: ['PRODES'],
+      datasets,
       sourceEvidenceDirectory: directory,
     },
   });
@@ -185,7 +192,8 @@ it('commits exact input/result, source pages, measurements and invalid geometrie
   const { rows } = await pool.query(
     `SELECT f.analysis_status, f.intersection_area_m2, v.geom IS NULL AS missing_geometry,
       v.temporal_basis, v.temporal_precision, v.period_start, v.period_end, v.temporal_label,
-      v.record_locator, p.payload_hash, a.storage_key, a.byte_length
+      v.record_locator, v.attributes, v.kind_code, v.normalizer_version,
+      p.payload_hash, a.storage_key, a.byte_length
      FROM validation_runs r JOIN validation_findings f ON f.validation_run_id = r.id
      JOIN observation_versions v ON v.id = f.observation_version_id
      JOIN ingestion_pages p ON p.id = v.ingestion_page_id
@@ -200,6 +208,14 @@ it('commits exact input/result, source pages, measurements and invalid geometrie
     missing_geometry: true,
     temporal_basis: 'observation',
     temporal_precision: 'day',
+    temporal_label: '2024-01-15',
+    attributes: {
+      className: 'd2024',
+      mainClass: 'desmatamento',
+      subClass: 'synthetic',
+      reportingYear: 2024,
+      updateAt: '2025-02-12',
+    },
   });
   expect(rows[1]).toMatchObject({
     analysis_status: 'measured',
@@ -207,10 +223,18 @@ it('commits exact input/result, source pages, measurements and invalid geometrie
     temporal_basis: 'reporting_period',
     temporal_precision: 'year',
     temporal_label: '2024',
+    attributes: {
+      className: 'd2024',
+      reportingYear: 2024,
+      defCloud: 0,
+      updateAt: null,
+    },
     period_start: null,
     period_end: null,
   });
   for (const row of rows) {
+    expect(row.kind_code).toBe('unknown');
+    expect(row.normalizer_version).toBe(result.sources[0]!.adapter!.version);
     expect(row.record_locator).toBe('/features/0');
     const bytes = await readFile(join(directory, row.storage_key));
     expect(String(bytes.byteLength)).toBe(row.byte_length);
@@ -222,6 +246,46 @@ it('commits exact input/result, source pages, measurements and invalid geometrie
   }
 });
 
+it('retains both DETER labels and their original pages across a synthetic reclassification', async () => {
+  const app = await application(['DETER']);
+  const labels = ['DEGRADACAO', 'DESMATAMENTO_VEG'];
+  const ids: string[] = [];
+  for (const classname of labels) {
+    fetchMock.mockImplementationOnce(async () =>
+      page([
+        {
+          type: 'Feature',
+          id: 'deter_amz.synthetic',
+          geometry: polygon,
+          properties: { classname, view_date: '2021-01-03' },
+        },
+      ]),
+    );
+    const response = await submit(app);
+    expect(response.statusCode, response.body).toBe(200);
+    const result = response.json<ValidationResult>();
+    expect(result.status).toBe('INCONCLUSIVE');
+    ids.push(result.validationId);
+  }
+  const { rows } = await pool.query(
+    `SELECT v.observation_id, v.kind_code, v.attributes->>'className' AS label,
+       v.temporal_basis, p.payload_hash
+     FROM validation_runs r JOIN validation_findings f ON f.validation_run_id = r.id
+     JOIN observation_versions v ON v.id = f.observation_version_id
+     JOIN ingestion_pages p ON p.id = v.ingestion_page_id
+     WHERE r.public_id = ANY($1::uuid[]) ORDER BY v.version`,
+    [ids],
+  );
+  expect(rows.map((row) => row.label)).toEqual(labels);
+  expect(rows[0].observation_id).toBe(rows[1].observation_id);
+  expect(rows[0].payload_hash).not.toBe(rows[1].payload_hash);
+  for (const row of rows)
+    expect(row).toMatchObject({
+      kind_code: 'unknown',
+      temporal_basis: 'observation',
+    });
+});
+
 it('preserves an empty response as evidence instead of inventing observations', async () => {
   fetchMock.mockImplementation(async () => page([]));
   const app = await application();
@@ -230,6 +294,14 @@ it('preserves an empty response as evidence instead of inventing observations', 
   const result = response.json<ValidationResult>();
   const saved = await stored(app, result.validationId);
   expect(saved.result?.eventsFound).toBe(0);
+  expect(saved.result?.status).toBe('INCONCLUSIVE');
+  expect(saved.result?.sources[0]?.coverage.status).toBe('unknown');
+  expect(saved.result?.issues?.map(({ code }) => code)).toEqual(
+    expect.arrayContaining([
+      'METHODOLOGY_PENDING_APPROVAL',
+      'INSUFFICIENT_COVERAGE',
+    ]),
+  );
   expect(saved.result?.sources[0]?.pages[0]?.returned).toBe(0);
   expect(saved.evidence).toHaveLength(1);
   const sources = await pool.query(
@@ -241,6 +313,31 @@ it('preserves an empty response as evidence instead of inventing observations', 
   expect(sources.rows[0].returned_records).toBe('0');
   expect(sources.rows[0].sealed_at).not.toBeNull();
 });
+
+it.each(['PRODES', 'DETER'])(
+  'D3 — no partial result when %s fails and the other source succeeds',
+  async (failed) => {
+    fetchMock.mockImplementation(async (url) => {
+      const isProdes = new URL(String(url)).searchParams
+        .get('typeName')
+        ?.startsWith('prodes-');
+      return isProdes === (failed === 'PRODES')
+        ? new Response('', { status: 503 })
+        : page([]);
+    });
+    const app = await application(['PRODES', 'DETER']);
+    const response = await submit(app);
+    expect(response.statusCode).toBe(503);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const saved = await stored(app, response.json().validationId);
+    expect(saved).toMatchObject({
+      executionStatus: 'failed',
+      result: null,
+      error: { code: 'SOURCE_UNAVAILABLE' },
+    });
+    expect(saved.evidence).toHaveLength(1);
+  },
+);
 
 it('records source failure, retaining pages already received and a recoverable validation ID', async () => {
   fetchMock.mockImplementation(async (url) => {
