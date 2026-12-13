@@ -1,0 +1,291 @@
+{
+  "schema": "jade-research-artifact/1",
+  "candidate": "v0.2.0-research-rc.1",
+  "published": false,
+  "cutoff": "2026-12-12",
+  "source": {
+    "githubBase": "0ffdfe2c49d170e46d8d1d9abbb7b0b628d5a025",
+    "repository": "https://github.com/patrolatech/jade-mt",
+    "localBranch": "codex/research-artifact-rc1",
+    "codeCommit": "f9fd3cd8af3831cc5887f9bc00ccfa179488cfc5",
+    "codeTree": "960fe68cff1e3dd655712b90e2078ff76007480d",
+    "history": "The code commit precedes the release guide and the recovery utility. Use the tip recorded in the separate delivery receipt for a complete checkout.",
+    "priorReview": "d538d9c523e6d4229ceeb4ab0933bce59ab5b42a"
+  },
+  "methodologies": [
+    {
+      "id": "JADE-ENV-0.1",
+      "context": "API",
+      "approval": "draft",
+      "completed": "INCONCLUSIVE"
+    },
+    {
+      "id": "JADE-ENV-0.2",
+      "context": "forest-conversion/v1",
+      "approval": "draft",
+      "completed": "INCONCLUSIVE",
+      "review": "pending",
+      "independentLabels": 0
+    }
+  ],
+  "interfaces": {
+    "schemaPackage": "@jade/schemas@0.1.0",
+    "manifests": ["jade-evidence/0.1", "jade-evidence/0.2"],
+    "profile": "forest-conversion-research/1",
+    "signedRecord": "jade-publication/1",
+    "wfsAdapter": "terrabrasilis-wfs/0.4",
+    "wfs": "2.0.0",
+    "historicalDatasourceVersion": null,
+    "contract": "jade-attestation@0.1.0"
+  },
+  "environment": {
+    "node": "24.5.0",
+    "pnpm": "10.34.5",
+    "rustc": "1.92.0",
+    "cargo": "1.92.0",
+    "target": "wasm32v1-none",
+    "sorobanSdk": "27.0.6",
+    "stellarSdk": "17.4.0",
+    "geotiff": "2.1.3",
+    "image": "postgis/postgis:17-3.5",
+    "platform": "linux/amd64",
+    "postgis": "3.5.2",
+    "postgresql": "17",
+    "geos": "3.9.0",
+    "proj": "7.2.1",
+    "migrations": [
+      "001-initial.sql",
+      "002-provider-independent-model.sql",
+      "003-validation-persistence.sql"
+    ]
+  },
+  "git": [
+    {
+      "path": "pnpm-lock.yaml",
+      "bytes": 90021,
+      "sha256": "fe0f2ea416c49499df2deace1f10133015edefef7478e747c8bfef0e158a8fd6"
+    },
+    {
+      "path": "Cargo.lock",
+      "bytes": 52970,
+      "sha256": "c8713a26ac7042929532795222cc40f9b4c7c7a7cca6d9c8bb92ce4fe5be9c0b"
+    },
+    {
+      "path": "packages/schemas/src/index.ts",
+      "bytes": 10313,
+      "sha256": "b8036bae3aabab8b0240c81dd7ae6d9c91510477ab1b99f813618f85066881f7"
+    },
+    {
+      "path": "packages/schemas/src/geometry.ts",
+      "bytes": 2779,
+      "sha256": "a6f4d759a839a23d6834d448f763f51dd4e5fd2bf0f4d1db1d0a5b1a36b1ec44"
+    },
+    {
+      "path": "packages/evidence/src/multisource.ts",
+      "bytes": 8963,
+      "sha256": "4305ed72bd48bda6e78ff4e7ff2b71cfcdfb43082e3df00e3a1960fa79124057"
+    },
+    {
+      "path": "contracts/jade-attestation/src/lib.rs",
+      "bytes": 5917,
+      "sha256": "dd3efd3d1e29264aa1e47acb6708548c2912c3da27d178c0e89231b8c5a50970"
+    },
+    {
+      "path": "packages/environmental-oracle/experiments/v1/SHA256SUMS",
+      "bytes": 2563,
+      "sha256": "fec7fab8aec394f7923a78495b2cab2b0042f5e07af2bf26a988406408c30c09"
+    },
+    {
+      "path": "packages/environmental-oracle/experiments/v1/catalog.json",
+      "bytes": 13214,
+      "sha256": "c38739ed2fa9ded04b13402d6dd9f8898cf2449b60b853222a3e0224e0b02358"
+    },
+    {
+      "path": "packages/environmental-oracle/experiments/v1/processing.sha256",
+      "bytes": 3181,
+      "sha256": "0e2ddc366396493e5a3233988a6688481f25d010b8842829297f7381dda75ae4"
+    },
+    {
+      "path": "packages/environmental-oracle/experiments/forest-conversion/SHA256SUMS",
+      "bytes": 3805,
+      "sha256": "3d104a3c0eb76dfc55987d9ed391b9af8544364c0f4eab2593e0d42f9aed28c8"
+    },
+    {
+      "path": "packages/environmental-oracle/experiments/forest-conversion/validation/SHA256SUMS",
+      "bytes": 4746,
+      "sha256": "bf6043bdd7a075c2acf97100f3b4b59567b2de05933a19d807ab7c48aae62929"
+    },
+    {
+      "path": "packages/environmental-oracle/experiments/forest-conversion/v1/inputs.sha256",
+      "bytes": 118862,
+      "sha256": "53c4c02068576fbc9e4b9d649dc4b85d6cccfe1aee4fca2e6269f02bbe7412d4"
+    },
+    {
+      "path": "packages/environmental-oracle/experiments/forest-conversion/v1/replay.sha256",
+      "bytes": 984,
+      "sha256": "6faf48a5b325297ec860a4c82c9ab4b4822e2cabfc90b14b13c84725c3c51218"
+    },
+    {
+      "path": "docs/research/environmental-attestation/observations.json",
+      "bytes": 23561,
+      "sha256": "a025160c70299897b5de173662a13cee071f44a3e104266c534413fd9ae5bf23"
+    }
+  ],
+  "localOnly": [
+    {
+      "path": ".data/environmental-evidence/H04-v1.tar",
+      "bytes": 1846242304,
+      "sha256": "01a238fd428e7f250cd3c6e35320a13be6861988dccb075891bd87688448b43f",
+      "use": "required-offline-replay"
+    },
+    {
+      "path": ".data/environmental-evidence/JADE-verifier-kit.tar.gz",
+      "bytes": 68159,
+      "sha256": "d2469c4da49cdc78d157dd88c1a242880e513a6b2da21cac4e17f82cb6dc11cc",
+      "use": "optional-verifier"
+    },
+    {
+      "path": ".data/release-experimental-rc1/historical-bundle-0.1.tar",
+      "bytes": 22528,
+      "sha256": "33302f4c2ea33cdb10671adf24cf1ae310c3aee271cb855381eb3eea0e943690",
+      "use": "optional-legacy-verification"
+    },
+    {
+      "path": ".data/research/jade-env-pilot-v1.zip",
+      "bytes": 177509,
+      "sha256": "bd35600e2450373593d57ec3b9bbfbe5531010c3531d152574a6249b9691cf68",
+      "use": "optional-pilot-only"
+    },
+    {
+      "path": ".data/research/jade-env-20261212-evidencias.zip",
+      "bytes": 35427,
+      "sha256": "f450c3b8e8df9c11836aa8fd232396f3370dc0e42918ad28841756c775347510",
+      "use": "historical-sinop"
+    },
+    {
+      "path": ".data/research/forest-conversion/validation-v1/review/Reader-A.html",
+      "bytes": 9602957,
+      "sha256": "f2d4fc7d58f199cdfbf12aafb476c3f046c5ba6297dd841fc66250dd3f2b1d33",
+      "use": "blind-review-A"
+    },
+    {
+      "path": ".data/research/forest-conversion/validation-v1/review/Reader-B.html",
+      "bytes": 9602957,
+      "sha256": "c6ca084eae5e423d9715c1ef411d26d763ec6343d7dc70c07d13091a8951bc4e",
+      "use": "blind-review-B"
+    }
+  ],
+  "externalBackup": {
+    "verified": false,
+    "remoteUri": null
+  },
+  "inH04": [
+    {
+      "path": ".data/research/forest-conversion/validation-v1/validation-inputs.sha256",
+      "bytes": 568534,
+      "sha256": "c4dd4a537dc6fb8d106098df3996a9bd1d6ba030409fd996fb816d6b1320d17f",
+      "restore": "included"
+    },
+    {
+      "path": ".data/research/forest-conversion/v1/metadata.sha256",
+      "bytes": 1255,
+      "sha256": "23d9a273c7d9a116c9a08b76b76c3dabc67a11e0ef2f03145c16322f303b2dd3",
+      "restore": "included"
+    },
+    {
+      "path": ".data/research/forest-conversion/v1/marco.zip",
+      "bytes": 1192105461,
+      "sha256": "f030ec1f98c1bd3a0a3fe77312ee38e60de1772035e557f7c180d4d25740de6e",
+      "restore": "included"
+    },
+    {
+      "path": ".data/research/forest-conversion/v1/marco_biome_amazonia_v20261119.gpkg",
+      "bytes": 2649518080,
+      "sha256": "16e5d3add0f577ce04f6ec2c856ec490c326bb71534f7da29fd3bfb63177fc67",
+      "restore": "unzip-marco"
+    },
+    {
+      "path": ".data/research/forest-conversion/v1/jrc/R01.bin",
+      "bytes": 6350400,
+      "sha256": "2a346df65ba48e81776b0acff16e08327e71d89249d322b27062d8c7541632b1",
+      "restore": "included"
+    },
+    {
+      "path": ".data/research/forest-conversion/v1/jrc/R03.bin",
+      "bytes": 1742400,
+      "sha256": "6af94eaf00307b45b04cb961b99e28978b84193301991b7ce7f1c9c25f6db719",
+      "restore": "included"
+    }
+  ],
+  "pilot": {
+    "name": "jade-env-pilot/1",
+    "captures": ["R01", "R01b", "R02", "R03"],
+    "controls": 12,
+    "replays": 12,
+    "expectedHttp": [200, 200, 503, 200],
+    "originalProcessingDifferences": [
+      "apps/api/src/plugins/source-evidence.ts",
+      "packages/environmental-oracle/src/sources/environmental-source.ts",
+      "pnpm-lock.yaml"
+    ]
+  },
+  "experiment": {
+    "cases": 11,
+    "sites": 99,
+    "annualLabels": 4058,
+    "stages": 55,
+    "incrementCounts": {
+      "eligible": 23,
+      "invalid": 7,
+      "partial": 18,
+      "full": 0
+    },
+    "priorityPattern": {
+      "H03": 5,
+      "H08": 8
+    },
+    "c4": 13,
+    "withoutDeter": 13,
+    "originalReplayArtifacts": 13,
+    "supplementaryObjects": 3099
+  },
+  "h04": {
+    "releaseArchive": "H04-v1.tar",
+    "expectedFiles": 4076,
+    "payloadBytes": 1842137886,
+    "hash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+    "indexHash": "6db71dfd2c8d7412381c7606a137f6192b34f6dbef0d1658e40a283b29f27f57",
+    "issuerPublicKey": "302a300506032b657003210069bbf730dc856f3639289ca866082f048c58e8876107dcae25bb1e835deb7c37",
+    "controlHead": "fe53bdd40442078d8fbc27806629f7f6bcdd7f4b39b82b3aeb46e18b935aa613",
+    "apiValidationId": null
+  },
+  "compatibility": {
+    "legacyArchive": "historical-bundle-0.1.tar",
+    "evidenceHash": "063491cd04fffaa6b709a9309906818319fd168f4ba3481d73dbee4a433ad121"
+  },
+  "testnet": {
+    "protocolAtIssue": 30,
+    "contract": "CAMVAL6SWRUEZ2MAMSYGCWHJOAS6BROZ6L4IDVF6P3TQQVD3UGF3WDW3",
+    "wasmSha256": "6075100d95424a94d60280095317d7be09a5da6e4ae45840f4e6300f96b129e0",
+    "main": "fc02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+    "control": "rv02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+    "transactions": [
+      {
+        "action": "research",
+        "ledger": 6219260,
+        "hash": "4d53beef3727c1ea8b3cbcbf906cb8a9e518f16657f320c5941392f1f719eae4"
+      },
+      {
+        "action": "revocation-control",
+        "ledger": 6219261,
+        "hash": "9921f372f10e5a95219d19e4ace68dfc943674734363073447970d5d7114269f"
+      },
+      {
+        "action": "revoke",
+        "ledger": 6219272,
+        "hash": "7ce654f68b283a57074e7370d949f4f5c68b96da676d70711470b3465bd5f44f"
+      }
+    ],
+    "historicalStatus": ["Active", "Revoked"]
+  }
+}
