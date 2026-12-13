@@ -2,12 +2,14 @@
   "schema": "jade-research-artifact/1",
   "candidate": "v0.2.0-research-rc.1",
   "published": false,
-  "cutoff": "2026-12-12",
+  "snapshotDate": "2026-12-12",
+  "environmentalCutoff": "2020-12-31",
   "source": {
     "githubBase": "0ffdfe2c49d170e46d8d1d9abbb7b0b628d5a025",
     "repository": "https://github.com/patrolatech/jade-mt",
     "localBranch": "codex/research-artifact-rc1",
     "codeCommit": "f9fd3cd8af3831cc5887f9bc00ccfa179488cfc5",
+    "cleanCloneTested": "005b9a323ef4c4c303635459074d37844b972d99",
     "codeTree": "960fe68cff1e3dd655712b90e2078ff76007480d",
     "history": "The code commit precedes the release guide and the recovery utility. Use the tip recorded in the separate delivery receipt for a complete checkout.",
     "priorReview": "d538d9c523e6d4229ceeb4ab0933bce59ab5b42a"
@@ -50,7 +52,8 @@
     "image": "postgis/postgis:17-3.5",
     "platform": "linux/amd64",
     "postgis": "3.5.2",
-    "postgresql": "17",
+    "postgresql": "17.5",
+    "localImageId": "sha256:2ed748fc602dd3031c6724db8cb289e1578c2deb552a4f6e291f6f7e5e6e4f69",
     "geos": "3.9.0",
     "proj": "7.2.1",
     "migrations": [
@@ -178,6 +181,23 @@
   "externalBackup": {
     "verified": false,
     "remoteUri": null
+  },
+  "reproduction": {
+    "command": "node scripts/reproduce-artifact.mjs",
+    "log": "docs/research/release-checks/run.txt",
+    "scope": "Clean local clone, same host, cached dependencies, disposable PostGIS, no new environmental queries or transactions",
+    "gitHubContainsCandidate": false,
+    "unitTests": 230,
+    "extraNodeTests": 6,
+    "integrationTests": 77,
+    "rustTests": 17,
+    "pilotReplayMatch": 12,
+    "newStudy": "study-BwRPXx",
+    "replayedFiles": 13,
+    "evaluationTables": 8,
+    "h04ByteIdenticalManifest": true,
+    "referencesPending": true,
+    "ledgerReadback": [6219500, 6219501]
   },
   "inH04": [
     {

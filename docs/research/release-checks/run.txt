@@ -1,0 +1,306 @@
+JADE-MT | 005b9a323ef4c4c303635459074d37844b972d99 | clone local isolado, 12/12/2026 em Cuiabá
+Trechos do stdout e stderr. Caminho temporário e identificadores de processo omitidos.
+
+--- install ---
+Scope: all 8 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +258
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 258, reused 257, downloaded 0, added 256
+Progress: resolved 258, reused 257, downloaded 0, added 258, done
+
+devDependencies:
++ @eslint/js 10.0.1
++ @types/node 22.20.2
++ eslint 10.10.0
++ prettier 3.9.6
++ tsx 4.23.13
++ typescript 6.0.3
++ typescript-eslint 8.70.0
++ vitest 5.0.0
+
+Done in 1.6s using pnpm v10.34.5
+
+--- check ---
+> jade-mt@0.1.0 check <checkout>
+> pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && cargo test --workspace && cargo fmt --check
+
+
+> jade-mt@0.1.0 build <checkout>
+> pnpm -r build
+
+Scope: 7 of 8 workspace projects
+packages/schemas build$ tsc -p tsconfig.build.json
+packages/schemas build: Done
+apps/web build$ tsc --noEmit && vite build
+packages/database build$ tsc -p tsconfig.build.json
+packages/evidence build$ tsc -p tsconfig.build.json
+packages/stellar build$ tsc -p tsconfig.build.json
+packages/database build: Done
+packages/evidence build: Done
+packages/stellar build: Done
+apps/web build: vite v8.3.0 building client environment for production...
+apps/web build: transforming...
+apps/web build: ✓ 18 modules transformed.
+apps/web build: rendering chunks...
+apps/web build: computing gzip size...
+apps/web build: dist/index.html                   0.39 kB │ gzip:  0.27 kB
+apps/web build: dist/assets/index-DJV42LI-.css    1.92 kB │ gzip:  0.94 kB
+apps/web build: dist/assets/index-DPCl1VW9.js   228.11 kB │ gzip: 71.77 kB
+apps/web build: ✓ built in 76ms
+apps/web build: Done
+packages/environmental-oracle build$ tsc -p tsconfig.build.json
+packages/environmental-oracle build: Done
+apps/api build$ tsc -p tsconfig.build.json
+apps/api build: Done
+
+> jade-mt@0.1.0 typecheck <checkout>
+> pnpm build:packages && pnpm -r typecheck && tsc -p tsconfig.tools.json
+
+
+> jade-mt@0.1.0 build:packages <checkout>
+> pnpm --filter './packages/*' -r build
+
+Scope: 5 of 8 workspace projects
+packages/schemas build$ tsc -p tsconfig.build.json
+packages/schemas build: Done
+packages/stellar build$ tsc -p tsconfig.build.json
+packages/evidence build$ tsc -p tsconfig.build.json
+packages/database build$ tsc -p tsconfig.build.json
+packages/database build: Done
+packages/evidence build: Done
+packages/stellar build: Done
+packages/environmental-oracle build$ tsc -p tsconfig.build.json
+packages/environmental-oracle build: Done
+Scope: 7 of 8 workspace projects
+packages/schemas typecheck$ tsc --noEmit
+packages/schemas typecheck: Done
+apps/web typecheck$ tsc --noEmit
+packages/evidence typecheck$ tsc --noEmit
+packages/database typecheck$ tsc --noEmit
+packages/stellar typecheck$ tsc --noEmit
+packages/evidence typecheck: Done
+packages/database typecheck: Done
+packages/stellar typecheck: Done
+apps/web typecheck: Done
+packages/environmental-oracle typecheck$ tsc --noEmit
+packages/environmental-oracle typecheck: Done
+apps/api typecheck$ tsc --noEmit
+apps/api typecheck: Done
+
+> jade-mt@0.1.0 lint <checkout>
+> eslint . --max-warnings 0
+
+
+> jade-mt@0.1.0 format:check <checkout>
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> jade-mt@0.1.0 test <checkout>
+> pnpm build:packages && vitest run
+
+
+> jade-mt@0.1.0 build:packages <checkout>
+> pnpm --filter './packages/*' -r build
+
+Scope: 5 of 8 workspace projects
+packages/schemas build$ tsc -p tsconfig.build.json
+packages/schemas build: Done
+packages/database build$ tsc -p tsconfig.build.json
+packages/evidence build$ tsc -p tsconfig.build.json
+packages/stellar build$ tsc -p tsconfig.build.json
+packages/database build: Done
+packages/evidence build: Done
+packages/stellar build: Done
+packages/environmental-oracle build$ tsc -p tsconfig.build.json
+packages/environmental-oracle build: Done
+
+ RUN  v5.0.0 <checkout>
+
+
+ Test Files  20 passed (20)
+      Tests  230 passed (230)
+   Start at  20:21:10
+   Duration  1.41s (import 73%, tests 15%, transform 11%, worker 1%)
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.28s
+     Running unittests src/lib.rs (target/debug/deps/jade_attestation-404648d8cae9b8e1)
+
+running 17 tests
+test test::empty_identifier_is_rejected ... ok
+test test::extend_ttl_respects_threshold ... ok
+test test::missing_attestation_is_explicit ... ok
+test test::attestation_can_be_revoked ... ok
+test test::attestation_cannot_be_overwritten ... ok
+test test::authorized_attestation_succeeds ... ok
+test test::attestation_can_be_retrieved ... ok
+test test::ttl_defaults_and_decay ... ok
+test test::renewal_adapts_to_short_environment_limits ... ok
+test test::unauthorized_validator_is_rejected ... ok
+test test::temporary_entries_expire_but_persistent_attestations_remain_readable ... ok
+test test::claiming_admin_without_authorization_is_rejected ... ok
+test test::revoke_requires_admin_authorization ... ok
+test test::writes_renew_ttl_and_extend_ttl_is_permissionless ... ok
+test test::revoked_status_can_be_read_and_cannot_be_replaced ... ok
+test test::renewal_policy_threshold_boundary_missed_runs_and_distinct_emissions ... ok
+test test::native_host_after_observed_expiration_preserves_revocation_and_id ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests jade_attestation
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+--- extra-tests ---
+(node) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ preserves WKB bytes after headers of different lengths (2.099917ms)
+✔ nine fixed sample sites remain inside the 12 by 12 cell window (0.283791ms)
+✔ UTM pixel indexes follow the grid of each band (0.132167ms)
+✔ masks fill, dilated cloud, cirrus, cloud, shadow, snow and saturation (0.393417ms)
+✔ missing evidence never becomes a zero index (0.095167ms)
+✔ select centers in the real quadrilateral instead of all cells in its envelope (0.083041ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 876.144167
+
+--- db-version ---
+sha256:2ed748fc602dd3031c6724db8cb289e1578c2deb552a4f6e291f6f7e5e6e4f69
+PostgreSQL 17.5 (Debian 17.5-1.pgdg110+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit|POSTGIS="3.5.2 dea6d0a" [EXTENSION] PGSQL="170" GEOS="3.9.0-CAPI-1.16.2" PROJ="7.2.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db" (compiled against PROJ 7.2.1) LIBXML="2.9.10" LIBJSON="0.15" LIBPROTOBUF="1.3.3" WAGYU="0.5.0 (Internal)" TOPOLOGY
+001-initial.sql
+002-provider-independent-model.sql
+003-validation-persistence.sql
+
+--- integration ---
+> jade-mt@0.1.0 test:integration <checkout>
+> pnpm db:migrate && vitest run --config vitest.integration.config.ts
+
+
+> jade-mt@0.1.0 db:migrate <checkout>
+> pnpm --filter @jade/database migrate
+
+
+> @jade/database@0.1.0 migrate <checkout>/packages/database
+> node --env-file-if-exists=../../.env --import tsx src/migrate.ts
+
+../../.env not found. Continuing without it.
+Applied 001-initial.sql
+Applied 002-provider-independent-model.sql
+Applied 003-validation-persistence.sql
+
+ RUN  v5.0.0 <checkout>
+
+
+ Test Files  5 passed (5)
+      Tests  77 passed (77)
+   Start at  20:19:36
+   Duration  4.08s (tests 78%, import 18%, transform 5%)
+
+--- audit ---
+Verified packages/environmental-oracle/experiments/v1/SHA256SUMS 21
+Verified packages/environmental-oracle/experiments/forest-conversion/SHA256SUMS 28
+Verified packages/environmental-oracle/experiments/forest-conversion/validation/SHA256SUMS 31
+Local checks only. Historical code differences: [
+  'apps/api/src/plugins/source-evidence.ts',
+  'packages/environmental-oracle/src/sources/environmental-source.ts',
+  'pnpm-lock.yaml'
+]
+
+--- legacy ---
+Verified packages/environmental-oracle/experiments/v1/SHA256SUMS 21
+Verified packages/environmental-oracle/experiments/forest-conversion/SHA256SUMS 28
+Verified packages/environmental-oracle/experiments/forest-conversion/validation/SHA256SUMS 31
+Local checks only. Historical code differences: [
+  'apps/api/src/plugins/source-evidence.ts',
+  'packages/environmental-oracle/src/sources/environmental-source.ts',
+  'pnpm-lock.yaml'
+]
+0.1 verified 063491cd04fffaa6b709a9309906818319fd168f4ba3481d73dbee4a433ad121
+
+--- restore ---
+Verified packages/environmental-oracle/experiments/v1/SHA256SUMS 21
+Verified packages/environmental-oracle/experiments/forest-conversion/SHA256SUMS 28
+Verified packages/environmental-oracle/experiments/forest-conversion/validation/SHA256SUMS 31
+Archive:  .data/research/forest-conversion/v1/marco.zip
+Verified packages/environmental-oracle/experiments/forest-conversion/v1/inputs.sha256 676
+Verified .data/research/forest-conversion/validation-v1/validation-inputs.sha256 3099
+Verified .data/research/forest-conversion/v1/metadata.sha256 16
+Verified 12 synthetic cases and 4 archived runs.
+
+--- replay ---
+Verified packages/environmental-oracle/experiments/v1/SHA256SUMS 21
+Verified packages/environmental-oracle/experiments/forest-conversion/SHA256SUMS 28
+Verified packages/environmental-oracle/experiments/forest-conversion/validation/SHA256SUMS 31
+Verified 12 synthetic cases and 4 archived runs.
+Local report: <checkout>/.data/research/pilot-v1-r5HPt2
+Control cases passed: 12 Replays matched: 12
+Output <checkout>/.data/research/forest-conversion/v1/runs/study-BwRPXx
+H01 pixels 0 shifts 0 aligned 0 outside 0 SCL 5555555 []
+H02 pixels 120 shifts 0 aligned 0 outside 0 SCL 4444444 [ 'MARCO_FOREST_SIGNAL' ]
+H03 pixels 57 shifts 9 aligned 5 outside 5 SCL 4455555 [ 'JRC_MAPBIOMAS_2020' ]
+H04 pixels 144 shifts 9 aligned 9 outside 0 SCL 4444445 [ 'MARCO_FOREST_SIGNAL', 'SIGNAL_ON_HISTORICAL_MASK' ]
+H05 pixels 0 shifts 0 aligned 0 outside 0 SCL 4445444 [ 'SIGNAL_ON_HISTORICAL_MASK' ]
+H06 pixels 144 shifts 0 aligned 0 outside 0 SCL 4444445 []
+H07 pixels 144 shifts 9 aligned 0 outside 0 SCL 4444444 []
+H08 pixels 120 shifts 9 aligned 8 outside 8 SCL 4445444 [ 'JRC_MAPBIOMAS_2020' ]
+H09 pixels 144 shifts 0 aligned 0 outside 0 SCL 4544444 [ 'MARCO_FOREST_SIGNAL' ]
+H10 pixels 0 shifts 0 aligned 0 outside 0 SCL 4555555 [ 'JRC_MAPBIOMAS_2020' ]
+H11 pixels 144 shifts 0 aligned 0 outside 0 SCL 4444444 []
+Verified packages/environmental-oracle/experiments/forest-conversion/v1/replay.sha256 13
+1403 requests, 402542549 bytes, 3099 objects, ledger SHA-256: c4dd4a537dc6fb8d106098df3996a9bd1d6ba030409fd996fb816d6b1320d17f
+Verified new replay, H03/H08 counts and eight tables: .data/research/forest-conversion/v1/runs/study-BwRPXx
+
+--- recompose ---
+Verified packages/environmental-oracle/experiments/v1/SHA256SUMS 21
+Verified packages/environmental-oracle/experiments/forest-conversion/SHA256SUMS 28
+Verified packages/environmental-oracle/experiments/forest-conversion/validation/SHA256SUMS 31
+Recomposed exact historical commitment .data/release-reproduction/rebuilt-6NanKZ/bundle 45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103
+
+--- testnet.check ---
+{
+  "outcome": "Live state and supplied historical transactions verified",
+  "current": [
+    {
+      "value": {
+        "validationId": "fc02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+        "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+        "methodologyVersion": "JADE-ENV-0.2-DRAFT",
+        "validator": "GCV7JPLNS77G6ZQ5LYEBZZKMMKWAUFYVNNCK22JY6ET7CZNDYE7QKM2L",
+        "result": "INCONCLUSIVE",
+        "status": "Active"
+      },
+      "elapsedMs": 1155.4575000000004,
+      "ledger": 6219500,
+      "liveUntil": 9329659
+    },
+    {
+      "value": {
+        "validationId": "rv02-129e2edafa2197e04e3a3adcfc6e9c66e41f004e6eb3fc8ede6fbefce2aaac95",
+        "evidenceHash": "45d63a9795974e689bc81030a5bfeefdf19ccb3011c728e0dd2cf934f708f103",
+        "methodologyVersion": "JADE-ENV-0.2-DRAFT",
+        "validator": "GCV7JPLNS77G6ZQ5LYEBZZKMMKWAUFYVNNCK22JY6ET7CZNDYE7QKM2L",
+        "result": "INCONCLUSIVE",
+        "status": "Revoked"
+      },
+      "elapsedMs": 1187.3353750000006,
+      "ledger": 6219501,
+      "liveUntil": 9329660
+    }
+  ]
+}
+
+--- wasm ---
+Finished `release` profile [optimized] target(s) in 17.49s
+
+Wasm SHA-256 6075100d95424a94d60280095317d7be09a5da6e4ae45840f4e6300f96b129e0
+Reader-A e Reader-B reconstruídos com novos códigos. Cada um contém 11 janelas e 407 observações.

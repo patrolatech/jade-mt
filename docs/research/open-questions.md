@@ -1,11 +1,15 @@
 # Open decisions
 
-Scientific approval is recorded in [JADE-ENV-0.1](../methodology/JADE-ENV-0.1.md).
+The [JADE-ENV-0.1 approval record](../methodology/JADE-ENV-0.1.md#researcher-approval-record)
+is pending. See [INPE evidence and the matrix for Gabriel](inpe-jade-env-2026-12-12.md#matriz-para-gabriel).
 The API remains INCONCLUSIVE while that methodology is draft.
 
 ## Scientific
 
-- Define the meaning of `view_date`, `image_date`, and PRODES `year` for each class.
+- Approve which classes and supporting observations can bound an occurrence.
+  Image days and PRODES reporting years are preserved separately.
+- Define the assessment end and the role of the INPE 2020 baseline for the
+  specific 2020-12-31 cutoff. Resolve overlaps and later detections.
 - Define sufficient spatial and temporal coverage: biome, clouds, publication
   delays, revisions, and minimum observable area. Decide which additional layers
   are needed for Cerrado and Pantanal.
@@ -15,13 +19,16 @@ The API remains INCONCLUSIVE while that methodology is draft.
 
 ## Implementation
 
-- Preserve source event classes in the normalized event model before implementing
-  class-dependent decisions. They currently survive only in raw payloads.
+- [Source labels and provenance](environmental-sources-v01.md#normalized-source-labels-and-lineage)
+  are preserved in new normalized observations and their persisted revisions.
+  Mapping them to reviewed JADE categories remains pending.
 - Bound the complete validation workload. The WFS timeout does not cover the
   subsequent PostGIS loop; response bytes and concurrent runs are not capped.
 - Define evidence retention and recovery of runs left `running` after a crash.
-- Connect the documented geometry/manifest canonicalization to manifest composition
-  and Stellar. Contract TTL, restoration, and deployment remain separate work.
+- [H04](environmental-evidence-attestation.md) connects the experimental
+  0.2 evidence profile to signed storage and Testnet. The 0.1 bundle uses
+  persisted executions. Independent custody, continuity of access and a
+  multi-operator study remain open.
 
 - What exactly is canonicalized before evidence hashing? — **resolved**: the full `EvidenceManifestV01` via RFC 8785 (JCS), see `docs/research/evidence-hashing.md`.
 - How are geometryHash, payloadHash and evidenceHash inputs/bytes defined independently? — **resolved** in `docs/research/evidence-hashing.md`; coordinate precision and processing CRS remain open GIS decisions.
@@ -29,7 +36,9 @@ The API remains INCONCLUSIVE while that methodology is draft.
 - Which evidence fields belong on-chain? What is the minimal final attestation schema? — **v0.1 field set and an initial on-chain/off-chain split are closed**, see `docs/research/evidence-manifest-v01.md`; no off-chain summary field becomes a Soroban _event_ in v0.1 — **resolved** in `docs/research/attestation-model-v01.md`.
 - Does transaction authorization make an additional validator signature redundant? — **resolved for the PoC: yes**, see `docs/research/attestation-model-v01.md`.
 - Is the initial single admin/validator model sufficient, and how should authority change over time?
-- How should Soroban TTL be maintained over multi-year certificates? — **policy proposed** (renew on write, permissionless `extend_ttl`, periodic keeper), see `docs/research/soroban-storage-ttl.md`; fees and restore flow unverified on a network.
+- Which long-term retention and restoration policy should be funded? See
+  [local experiments and limitations](soroban-storage-ttl.md) and
+  [observed Testnet costs](environmental-evidence-attestation.md).
 - How do Instance vs Persistent storage affect rent, throughput, restoration and record size?
 - How are instance, contract code and individual attestation TTLs extended and tested?
 - What happens on archival and restoration? Who pays and what is the operational responsibility?
@@ -40,7 +49,9 @@ The API remains INCONCLUSIVE while that methodology is draft.
 ## Joint decisions and main researcher
 
 - What is the final EvidenceManifest schema and its compatibility/versioning policy? — **v0.1 field set closed**, see `docs/research/evidence-manifest-v01.md`; `lotId` and a `warnings` field were evaluated and deliberately not added (see that document's "Candidate new fields" section) pending product/methodology decisions.
-- How does the oracle's `ValidationResult` map into `EvidenceManifestV01`, and which aggregates are safe to publish? — **mapping closed for v0.1** in `docs/research/oracle-evidence-handoff-v01.md` (aggregate areas stay `null` until an aggregation policy is approved; hash-verified fixture in `docs/examples/evidence-handoff/`); manifest composition/publication itself remains open.
+- The [v0.1 handoff](oracle-evidence-handoff-v01.md) and the
+  [persisted demo](testnet-demo.md) retain null aggregate areas. An aggregation
+  policy and the scope of any operational publication still require approval.
 - What evidence must accompany incomplete/inconclusive/error outcomes?
 - Which metadata proves dataset/version coverage and supports reproduction?
 - When can scenarios A–D be enabled as approved methodology tests?
